@@ -1,0 +1,25 @@
+name: zapier
+
+on:
+    push:
+        branches: [main]
+        paths: ['zapier/**', '.github/workflows/zapier.yml']
+    pull_request:
+        paths: ['zapier/**', '.github/workflows/zapier.yml']
+
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        defaults:
+            run:
+                working-directory: zapier
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: npm
+                  cache-dependency-path: zapier/package-lock.json
+            - run: npm ci
+            - run: npm test
+            - run: npm run validate
