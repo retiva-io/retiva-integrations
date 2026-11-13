@@ -10,6 +10,9 @@ folder with its own build and release:
 | `n8n/`    | n8n      | built, not yet published to npm           |
 | `make/`   | Make     | defined, not yet deployed to Make         |
 
+The recipes, the wording for Marketing and each platform's publishing rules
+are in [`docs/launch.md`](docs/launch.md).
+
 The connectors authenticate with a Retiva API key (`rk_live_…`, created under
 **Settings → API keys**) and hear events through Retiva's webhooks.
 
