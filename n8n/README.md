@@ -12,8 +12,10 @@ with the package name `n8n-nodes-retiva`
 
 Create an API key in Retiva under **Settings → API keys** and paste it into a
 **Retiva API** credential. Give the key the permissions the workflow uses:
-"Webhooks" for the trigger, the read permission of each resource the workflow
-reads, and the redeem, issue or claim permission for the writes. n8n tests the
+"Webhooks" for the trigger together with the read permission of what the
+chosen events deliver (orders, vouchers and tickets, or loyalty), the read
+permission of each resource the workflow reads, and the redeem, issue or claim
+permission for the writes. n8n tests the
 credential on `GET /me`.
 
 **Base URL** stays at `https://app.retiva.io/api/v1` unless you were given

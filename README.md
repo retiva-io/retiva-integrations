@@ -39,7 +39,9 @@ npm run validate  # the app's structure against Zapier's schema
 ### How it talks to Retiva
 
 - `authentication.js` tests the key on `GET /me` and labels the connection
-  with the team's name.
+  with the team's name. A trigger needs the "Webhooks" permission and the read
+  permission of what its event delivers; Retiva answers `403` otherwise and
+  the Zap shows which permission is missing.
 - `lib/hookTrigger.js` builds every trigger: subscribe on `POST /hooks`,
   unsubscribe on `DELETE /hooks/{uuid}`, recent items from
   `GET /hooks/{event}/sample`. Every delivery's `X-Retiva-Signature` is
