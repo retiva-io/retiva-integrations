@@ -33,12 +33,15 @@ limit, a group listing a module that is gone.
 
 ## How it differs from the Zapier and n8n connectors
 
-- **Deliveries are not signature-checked.** Make gives a custom app no access
-  to the raw request body, and documents no way to verify a signature, so
-  `X-Retiva-Signature` cannot be checked there. A trigger accepts what arrives
-  at its webhook address (which only Make and Retiva know) and carries the
-  expected event name. Closing this needs a change on Retiva's side, such as a
-  per-subscription token Make can compare in the webhook's `condition`.
+- **Deliveries are checked by token, not by signature.** Make gives a custom
+  app no access to the raw request body and documents no way to verify a
+  signature, so `X-Retiva-Signature` cannot be checked there. Retiva therefore
+  also sends each subscription's fixed `token` as `X-Retiva-Token`: attach
+  keeps the token it gets back from `POST /v1/hooks`, and the webhook's
+  `condition` drops a delivery whose header differs. Make's documentation does
+  not say whether a value saved by attach is readable in that condition (as
+  `data.token`), so the condition lets a delivery through when it finds no
+  stored token; the first deploy has to confirm the token is there.
 - **The idempotency key is a field the scenario owner maps**, as on Zapier.
 - **Redeem and Cancel run two requests**: a lookup by code, then the write
   shaped by the voucher's type.
@@ -58,7 +61,11 @@ has not been deployed. The first deploy should confirm, in this order:
 5. Get a voucher or ticket with an unknown code (the `valid` condition and
    its error message);
 6. each instant trigger: attach registers the subscription, a delivery starts
-   the scenario, deleting the webhook removes the subscription in Retiva.
+   the scenario, deleting the webhook removes the subscription in Retiva;
+7. that a delivery with a wrong `X-Retiva-Token` is dropped (send one by hand
+   to the webhook address). If it starts the scenario, the stored token is
+   not readable as `data.token` and the condition needs the variable Make
+   does expose.
 
 ## Deploying
 

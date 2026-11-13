@@ -1,4 +1,4 @@
 {
     "output": "{{body.data}}",
-    "condition": "{{body.event = 'loyalty.card_completed'}}"
+    "condition": "{{body.event = 'loyalty.card_completed' && (!data.token || ifempty(get(headers, 'x-retiva-token'), get(headers, 'X-Retiva-Token')) = data.token)}}"
 }

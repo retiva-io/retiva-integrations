@@ -7,13 +7,15 @@
     },
     "response": {
         "data": {
-            "subscriptionId": "{{body.data.uuid}}"
+            "subscriptionId": "{{body.data.uuid}}",
+            "token": "{{body.data.token}}"
         }
     },
     "log": {
         "sanitize": [
             "request.headers.authorization",
-            "response.body.data.secret"
+            "response.body.data.secret",
+            "response.body.data.token"
         ]
     }
 }
