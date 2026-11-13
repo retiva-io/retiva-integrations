@@ -32,12 +32,7 @@ export const couponOfferDescription: INodeProperties[] = [
 		],
 		default: 'getAll',
 	},
-	idProperty(
-		'couponOffer',
-		'couponOfferId',
-		'Coupon Offer ID or Slug',
-		'The ID or the slug of the coupon offer',
-	),
+	idProperty('couponOffer', 'couponOfferId', 'Coupon Offer ID', 'The ID of the coupon offer'),
 	...getManyProperties('couponOffer', [
 		sinceFilter,
 		{

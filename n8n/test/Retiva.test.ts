@@ -37,12 +37,12 @@ describe('reading', () => {
 	it.each([
 		['order', 'orderId', ' ORD-RMTYHPY6 ', '/orders/ORD-RMTYHPY6'],
 		['voucher', 'voucherId', 'ent-1', '/entitlements/ent-1'],
-		['couponOffer', 'couponOfferId', 'summer', '/coupon-offers/summer'],
+		['couponOffer', 'couponOfferId', 'offer-1', '/coupon-offers/offer-1'],
 		['customer', 'customerId', 'cus-1', '/customers/cus-1'],
 		['loyaltyMember', 'loyaltyMemberId', 'mem-1', '/loyalty-members/mem-1'],
 		['loyaltyCard', 'loyaltyCardId', 'card-1', '/loyalty-cards/card-1'],
 		['product', 'productId', 'prod-1', '/products/prod-1'],
-		['store', 'storeId', 'the-cartel', '/stores/the-cartel'],
+		['store', 'storeId', 'store-1', '/stores/store-1'],
 	])('gets one %s', async (resource, parameter, id, expectedPath) => {
 		const { context, json } = await run({
 			parameters: { resource, operation: 'get', [parameter]: id },

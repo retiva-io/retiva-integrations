@@ -136,6 +136,6 @@ export const productDescription: INodeProperties[] = [
 
 export const storeDescription: INodeProperties[] = [
 	readOperations('store', 'a store', 'stores'),
-	idProperty('store', 'storeId', 'Store ID or Slug', 'The ID or the slug of the store'),
+	idProperty('store', 'storeId', 'Store ID', 'The ID of the store'),
 	...getManyProperties('store', [sinceFilter]),
 ];
