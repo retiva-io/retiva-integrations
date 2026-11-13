@@ -1,0 +1,315 @@
+import type {
+	IDataObject,
+	IExecuteFunctions,
+	ILoadOptionsFunctions,
+	INodeExecutionData,
+	INodePropertyOptions,
+	INodeType,
+	INodeTypeDescription,
+} from 'n8n-workflow';
+import { NodeConnectionTypes, NodeOperationError } from 'n8n-workflow';
+
+import { couponOfferDescription } from './descriptions/couponOffer';
+import {
+	customerDescription,
+	loyaltyCardDescription,
+	loyaltyMemberDescription,
+	orderDescription,
+	productDescription,
+	storeDescription,
+} from './descriptions/read';
+import { voucherDescription } from './descriptions/voucher';
+import {
+	findEntitlementByCode,
+	idempotencyHeaders,
+	localised,
+	redemptionBody,
+	requireEntitlementByCode,
+	retivaApiRequest,
+	retivaApiRequestAllItems,
+} from './GenericFunctions';
+
+/**
+ * Where each resource lives in the API, and the parameter its "Get" reads.
+ */
+const RESOURCES: Record<string, { path: string; idParameter: string }> = {
+	couponOffer: { path: '/coupon-offers', idParameter: 'couponOfferId' },
+	customer: { path: '/customers', idParameter: 'customerId' },
+	loyaltyCard: { path: '/loyalty-cards', idParameter: 'loyaltyCardId' },
+	loyaltyMember: { path: '/loyalty-members', idParameter: 'loyaltyMemberId' },
+	order: { path: '/orders', idParameter: 'orderId' },
+	product: { path: '/products', idParameter: 'productId' },
+	store: { path: '/stores', idParameter: 'storeId' },
+	voucher: { path: '/entitlements', idParameter: 'voucherId' },
+};
+
+/**
+ * A "Get Many" filter collection as the query string the API takes. The two
+ * boolean filters only ever narrow: switched off, they are left out.
+ */
+function listQuery(filters: IDataObject): IDataObject {
+	const query: IDataObject = {};
+
+	for (const [name, value] of Object.entries(filters)) {
+		if (value === '' || value === null || value === undefined || value === false) {
+			continue;
+		}
+
+		if (name === 'marketingEmailConsent') {
+			query.marketing_email_consent = 1;
+		} else if (name === 'verified') {
+			query.verified = 1;
+		} else {
+			query[name] = value;
+		}
+	}
+
+	return query;
+}
+
+async function loadOptions(
+	this: ILoadOptionsFunctions,
+	path: string,
+	qs: IDataObject = {},
+): Promise<INodePropertyOptions[]> {
+	const items = await retivaApiRequestAllItems.call(this, path, qs);
+
+	return items.map((item) => ({
+		name: localised(item.name),
+		value: item.uuid as string,
+	}));
+}
+
+export class Retiva implements INodeType {
+	description: INodeTypeDescription = {
+		displayName: 'Retiva',
+		name: 'retiva',
+		icon: { light: 'file:retiva.svg', dark: 'file:retiva.dark.svg' },
+		group: ['transform'],
+		version: 1,
+		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
+		description: 'Work with vouchers, tickets, orders, coupons, customers and loyalty in Retiva',
+		defaults: {
+			name: 'Retiva',
+		},
+		inputs: [NodeConnectionTypes.Main],
+		outputs: [NodeConnectionTypes.Main],
+		usableAsTool: true,
+		credentials: [
+			{
+				name: 'retivaApi',
+				required: true,
+			},
+		],
+		properties: [
+			{
+				displayName: 'Resource',
+				name: 'resource',
+				type: 'options',
+				noDataExpression: true,
+				options: [
+					{ name: 'Coupon Offer', value: 'couponOffer' },
+					{ name: 'Customer', value: 'customer' },
+					{ name: 'Loyalty Card', value: 'loyaltyCard' },
+					{ name: 'Loyalty Member', value: 'loyaltyMember' },
+					{ name: 'Order', value: 'order' },
+					{ name: 'Product', value: 'product' },
+					{ name: 'Store', value: 'store' },
+					{ name: 'Voucher or Ticket', value: 'voucher' },
+				],
+				default: 'voucher',
+			},
+			...couponOfferDescription,
+			...customerDescription,
+			...loyaltyCardDescription,
+			...loyaltyMemberDescription,
+			...orderDescription,
+			...productDescription,
+			...storeDescription,
+			...voucherDescription,
+		],
+	};
+
+	methods = {
+		loadOptions: {
+			async getStores(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+				return await loadOptions.call(this, '/stores');
+			},
+
+			async getProducts(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+				const store = this.getCurrentNodeParameter('store') as string | undefined;
+
+				return await loadOptions.call(this, '/products', store ? { store } : {});
+			},
+
+			async getCouponOffers(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
+				return await loadOptions.call(this, '/coupon-offers', { status: 'active' });
+			},
+		},
+	};
+
+	async execute(this: IExecuteFunctions): Promise<INodeExecutionData[][]> {
+		const items = this.getInputData();
+		const returnData: INodeExecutionData[] = [];
+		const resource = this.getNodeParameter('resource', 0);
+		const operation = this.getNodeParameter('operation', 0);
+		const { path, idParameter } = RESOURCES[resource];
+
+		for (let i = 0; i < items.length; i++) {
+			try {
+				let result: IDataObject | IDataObject[];
+
+				if (operation === 'getAll') {
+					const returnAll = this.getNodeParameter('returnAll', i);
+					const limit = returnAll ? undefined : this.getNodeParameter('limit', i);
+					const filters = this.getNodeParameter('filters', i, {});
+
+					result = await retivaApiRequestAllItems.call(this, path, listQuery(filters), limit);
+				} else if (operation === 'get') {
+					const id = this.getNodeParameter(idParameter, i) as string;
+					const response = await retivaApiRequest.call(
+						this,
+						'GET',
+						`${path}/${encodeURIComponent(id.trim())}`,
+					);
+
+					result = response.data as IDataObject;
+				} else if (resource === 'voucher' && operation === 'getRedemptions') {
+					const id = this.getNodeParameter('voucherId', i) as string;
+
+					result = await retivaApiRequestAllItems.call(
+						this,
+						`/entitlements/${encodeURIComponent(id.trim())}/redemptions`,
+					);
+				} else if (resource === 'voucher' && operation === 'lookup') {
+					const found = await findEntitlementByCode.call(
+						this,
+						this.getNodeParameter('code', i) as string,
+					);
+
+					result = found ? [found] : [];
+				} else if (resource === 'voucher' && operation === 'issue') {
+					const additionalFields = this.getNodeParameter('additionalFields', i, {});
+					const body: IDataObject = {
+						store_product_uuid: this.getNodeParameter('product', i) as string,
+						quantity: this.getNodeParameter('quantity', i) as number,
+					};
+
+					for (const [field, name] of [
+						['priceOptionId', 'price_option_uuid'],
+						['holderName', 'holder_name'],
+						['holderEmail', 'holder_email'],
+						['reason', 'reason'],
+						['note', 'note'],
+					]) {
+						if (additionalFields[field]) {
+							body[name] = additionalFields[field];
+						}
+					}
+
+					const response = await retivaApiRequest.call(
+						this,
+						'POST',
+						'/entitlements/issue',
+						body,
+						undefined,
+						idempotencyHeaders.call(
+							this,
+							'issue',
+							i,
+							this.getNodeParameter('idempotencyKey', i, '') as string,
+						),
+					);
+
+					result = response.data as IDataObject[];
+				} else if (
+					resource === 'voucher' &&
+					(operation === 'redeem' || operation === 'cancelRedemption')
+				) {
+					const code = this.getNodeParameter('code', i) as string;
+					const fields = this.getNodeParameter('redemptionFields', i, {}) as IDataObject;
+					const entitlement = await requireEntitlementByCode.call(this, code, i);
+					const body = redemptionBody.call(
+						this,
+						entitlement,
+						{
+							amount: this.getNodeParameter('amount', i, '') as string,
+							uses: this.getNodeParameter('uses', i, 1) as number,
+							location: fields.location as string | undefined,
+							receiptNumber:
+								operation === 'redeem' ? (fields.receiptNumber as string | undefined) : undefined,
+						},
+						i,
+					);
+
+					const response = await retivaApiRequest.call(
+						this,
+						'POST',
+						`/entitlements/${entitlement.uuid}/${operation === 'redeem' ? 'redeem' : 'cancel-redemption'}`,
+						body,
+						undefined,
+						idempotencyHeaders.call(
+							this,
+							operation,
+							i,
+							this.getNodeParameter('idempotencyKey', i, '') as string,
+						),
+					);
+
+					result = response.data as IDataObject;
+				} else if (resource === 'couponOffer' && operation === 'claim') {
+					const additionalFields = this.getNodeParameter('additionalFields', i, {});
+					const body: IDataObject = {
+						email: this.getNodeParameter('email', i) as string,
+						terms_accepted: this.getNodeParameter('termsAccepted', i) as boolean,
+						marketing_email_consent: this.getNodeParameter('marketingEmailConsent', i) as boolean,
+					};
+
+					if (additionalFields.firstName) {
+						body.first_name = additionalFields.firstName;
+					}
+
+					if (additionalFields.locale) {
+						body.locale = additionalFields.locale;
+					}
+
+					// The API is idempotent on the address by itself: a repeat
+					// returns the coupon the customer already holds.
+					const response = await retivaApiRequest.call(
+						this,
+						'POST',
+						`/coupon-offers/${encodeURIComponent(this.getNodeParameter('offer', i) as string)}/claims`,
+						body,
+					);
+
+					result = response.data as IDataObject;
+				} else {
+					throw new NodeOperationError(
+						this.getNode(),
+						`The operation "${operation}" is not supported for the resource "${resource}"`,
+						{ itemIndex: i },
+					);
+				}
+
+				returnData.push(
+					...this.helpers.constructExecutionMetaData(this.helpers.returnJsonArray(result), {
+						itemData: { item: i },
+					}),
+				);
+			} catch (error) {
+				if (this.continueOnFail()) {
+					returnData.push({
+						json: { error: (error as Error).message },
+						pairedItem: { item: i },
+					});
+				} else {
+					// Keeps the message and description of the API error and
+					// adds the item it happened on.
+					throw new NodeOperationError(this.getNode(), error as Error, { itemIndex: i });
+				}
+			}
+		}
+
+		return [returnData];
+	}
+}

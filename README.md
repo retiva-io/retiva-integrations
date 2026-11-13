@@ -7,7 +7,7 @@ folder with its own build and release:
 | Folder    | Platform | State                                     |
 | --------- | -------- | ----------------------------------------- |
 | `zapier/` | Zapier   | built, not yet pushed to a Zapier account |
-| `n8n/`    | n8n      | planned                                   |
+| `n8n/`    | n8n      | built, not yet published to npm           |
 | `make/`   | Make     | planned                                   |
 
 The connectors authenticate with a Retiva API key (`rk_live_…`, created under
@@ -73,3 +73,17 @@ Before the first push, check against a live Zap: the header name Zapier hands
 over the signature under (`lib/signature.js` accepts the plain and the
 `Http-`-prefixed form), and that switching a Zap off removes its subscription
 in Retiva's delivery log.
+
+## n8n
+
+A community node package, `n8n-nodes-retiva`: a trigger node on Retiva's
+webhooks and an action node over the reads and writes of the API. See
+[`n8n/README.md`](n8n/README.md), which is also the page npm and n8n show.
+
+```bash
+cd n8n
+npm ci
+npm test
+npm run lint
+npm run build
+```

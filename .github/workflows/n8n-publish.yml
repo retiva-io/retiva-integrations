@@ -1,0 +1,38 @@
+# Publishes n8n-nodes-retiva to npm when a tag such as n8n-0.1.0 is pushed.
+#
+# n8n requires community nodes to be published from GitHub Actions with an npm
+# provenance statement. Authentication is npm Trusted Publishing (OIDC): on
+# npmjs.com, add this repository and this workflow file as a trusted publisher
+# of the package. An NPM_TOKEN secret is used instead when it is set.
+name: n8n publish
+
+on:
+    push:
+        tags: ['n8n-*.*.*']
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        permissions:
+            id-token: write
+            contents: read
+        defaults:
+            run:
+                working-directory: n8n
+        steps:
+            - uses: actions/checkout@v4
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 'lts/*'
+                  cache: npm
+                  cache-dependency-path: n8n/package-lock.json
+            - run: npm ci
+            - name: Check the tag names the package version
+              run: test "n8n-$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+            - run: npm test
+            - name: Publish with provenance
+              run: |
+                  [ -n "$NPM_TOKEN" ] && npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"
+                  npm run release
+              env:
+                  NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
