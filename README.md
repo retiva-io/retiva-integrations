@@ -8,7 +8,7 @@ folder with its own build and release:
 | --------- | -------- | ----------------------------------------- |
 | `zapier/` | Zapier   | built, not yet pushed to a Zapier account |
 | `n8n/`    | n8n      | built, not yet published to npm           |
-| `make/`   | Make     | planned                                   |
+| `make/`   | Make     | defined, not yet deployed to Make         |
 
 The connectors authenticate with a Retiva API key (`rk_live_…`, created under
 **Settings → API keys**) and hear events through Retiva's webhooks.
@@ -86,4 +86,13 @@ npm ci
 npm test
 npm run lint
 npm run build
+```
+
+## Make
+
+The definition of a Make custom app, in the layout of Make's local
+development for apps. See [`make/README.md`](make/README.md).
+
+```bash
+node make/scripts/check.mjs
 ```

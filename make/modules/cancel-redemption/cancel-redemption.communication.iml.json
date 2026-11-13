@@ -1,0 +1,45 @@
+[
+    {
+        "url": "/v1/entitlements/lookup",
+        "method": "GET",
+        "qs": {
+            "code": "{{trim(parameters.code)}}"
+        },
+        "response": {
+            "valid": {
+                "condition": "{{length(body.data) > 0}}"
+            },
+            "error": {
+                "200": {
+                    "type": "DataError",
+                    "message": "No voucher, ticket or coupon has the code {{parameters.code}}."
+                },
+                "message": "[{{statusCode}}] {{body.error.message}}"
+            },
+            "temp": {
+                "entitlement": "{{first(body.data)}}"
+            }
+        }
+    },
+    {
+        "url": "/v1/entitlements/{{temp.entitlement.uuid}}/cancel-redemption",
+        "method": "POST",
+        "headers": {
+            "Idempotency-Key": "{{if(parameters.idempotencyKey, 'make:cancel:' + parameters.idempotencyKey, undefined)}}"
+        },
+        "temp": {
+            "money": {
+                "amount": "{{toString(round(parameters.amount * 100))}}",
+                "currency": "{{temp.entitlement.price.currency}}"
+            }
+        },
+        "body": {
+            "amount": "{{if(temp.entitlement.type = 'monetary_voucher', temp.money, undefined)}}",
+            "redeems": "{{if(temp.entitlement.type = 'experience_voucher', parameters.uses, undefined)}}",
+            "location": "{{parameters.location}}"
+        },
+        "response": {
+            "output": "{{body.data}}"
+        }
+    }
+]

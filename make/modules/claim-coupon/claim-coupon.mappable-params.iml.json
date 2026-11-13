@@ -1,0 +1,51 @@
+[
+    {
+        "name": "offer",
+        "type": "select",
+        "label": "Coupon offer",
+        "required": true,
+        "options": "rpc://listCouponOffers"
+    },
+    {
+        "name": "email",
+        "type": "email",
+        "label": "Customer email",
+        "required": true,
+        "help": "A repeat for the same address returns the coupon the customer already holds."
+    },
+    {
+        "name": "firstName",
+        "type": "text",
+        "label": "First name"
+    },
+    {
+        "name": "termsAccepted",
+        "type": "boolean",
+        "label": "Customer accepted the terms",
+        "required": true,
+        "help": "Must be yes: the customer accepted the offer's terms where you collected the claim."
+    },
+    {
+        "name": "marketingEmailConsent",
+        "type": "boolean",
+        "label": "Customer opted in to marketing emails",
+        "required": true,
+        "help": "Pass what the customer chose. Never set it to yes on their behalf."
+    },
+    {
+        "name": "locale",
+        "type": "select",
+        "label": "Language",
+        "help": "The store's main language when left empty.",
+        "options": [
+            {
+                "label": "English",
+                "value": "en"
+            },
+            {
+                "label": "Polish",
+                "value": "pl"
+            }
+        ]
+    }
+]

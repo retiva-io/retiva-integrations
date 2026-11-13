@@ -1,0 +1,22 @@
+{
+    "url": "/v1/customers",
+    "method": "GET",
+    "qs": {
+        "marketing_email_consent": "{{if(parameters.marketingEmailConsent, 1, undefined)}}",
+        "email": "{{parameters.email}}",
+        "store": "{{parameters.store}}",
+        "since": "{{parameters.since}}",
+        "per_page": 100
+    },
+    "response": {
+        "iterate": "{{body.data}}",
+        "output": "{{item}}",
+        "limit": "{{parameters.limit}}"
+    },
+    "pagination": {
+        "qs": {
+            "cursor": "{{body.next_cursor}}"
+        },
+        "condition": "{{body.next_cursor}}"
+    }
+}

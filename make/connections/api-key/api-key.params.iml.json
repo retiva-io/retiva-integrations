@@ -1,0 +1,18 @@
+[
+    {
+        "name": "apiKey",
+        "type": "password",
+        "label": "API key",
+        "required": true,
+        "editable": true,
+        "help": "Create one in Retiva under **Settings > API keys**, with the permissions your scenarios need."
+    },
+    {
+        "name": "baseUrl",
+        "type": "url",
+        "label": "API address",
+        "advanced": true,
+        "editable": true,
+        "help": "Leave empty. Fill it in only when you were given another Retiva environment to work against, for example `https://staging.example.com/api`."
+    }
+]

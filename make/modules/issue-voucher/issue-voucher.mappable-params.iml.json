@@ -1,0 +1,81 @@
+[
+    {
+        "name": "product",
+        "type": "select",
+        "label": "Product",
+        "required": true,
+        "options": "rpc://listProducts"
+    },
+    {
+        "name": "quantity",
+        "type": "uinteger",
+        "label": "Quantity",
+        "required": true,
+        "default": 1,
+        "help": "Up to 100."
+    },
+    {
+        "name": "priceOptionId",
+        "type": "uuid",
+        "label": "Price option ID",
+        "help": "Needed only when the product is sold in more than one value. The IDs are listed with the product in Retiva's API."
+    },
+    {
+        "name": "holderName",
+        "type": "text",
+        "label": "Holder name"
+    },
+    {
+        "name": "holderEmail",
+        "type": "email",
+        "label": "Holder email",
+        "help": "Retiva sends the voucher to this address."
+    },
+    {
+        "name": "reason",
+        "type": "select",
+        "label": "Reason",
+        "options": [
+            {
+                "label": "Complaint",
+                "value": "complaint"
+            },
+            {
+                "label": "Contest",
+                "value": "contest"
+            },
+            {
+                "label": "Gift",
+                "value": "gift"
+            },
+            {
+                "label": "Offline sale",
+                "value": "offline_sale"
+            },
+            {
+                "label": "Other",
+                "value": "other"
+            },
+            {
+                "label": "Partnership",
+                "value": "partnership"
+            },
+            {
+                "label": "Sponsor",
+                "value": "sponsor"
+            }
+        ]
+    },
+    {
+        "name": "note",
+        "type": "text",
+        "label": "Note"
+    },
+    {
+        "name": "idempotencyKey",
+        "type": "text",
+        "label": "Idempotency key",
+        "advanced": true,
+        "help": "Recommended. Map a value that is unique to this run, such as the ID of the record that started the scenario. If the module runs again with the same key, Retiva answers with the first result instead of doing the work twice. Keys are remembered for 24 hours."
+    }
+]

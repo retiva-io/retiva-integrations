@@ -1,0 +1,23 @@
+{
+    "url": "{{ifempty(parameters.baseUrl, 'https://app.retiva.io/api')}}/v1/me",
+    "method": "GET",
+    "headers": {
+        "authorization": "Bearer {{parameters.apiKey}}",
+        "accept": "application/json"
+    },
+    "response": {
+        "metadata": {
+            "type": "text",
+            "value": "{{body.team.name}}"
+        },
+        "error": {
+            "message": "[{{statusCode}}] {{body.error.message}}",
+            "401": {
+                "message": "[401] Retiva refused the API key. Check that it was copied whole and has not been revoked."
+            }
+        }
+    },
+    "log": {
+        "sanitize": ["request.headers.authorization"]
+    }
+}

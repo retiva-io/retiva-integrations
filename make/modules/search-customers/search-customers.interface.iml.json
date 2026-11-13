@@ -1,0 +1,89 @@
+[
+    {
+        "name": "uuid",
+        "label": "ID",
+        "type": "uuid"
+    },
+    {
+        "name": "email",
+        "label": "Email",
+        "type": "email"
+    },
+    {
+        "name": "name",
+        "label": "Name",
+        "type": "text"
+    },
+    {
+        "name": "phone",
+        "label": "Phone",
+        "type": "text"
+    },
+    {
+        "name": "marketing_email_consent",
+        "label": "Marketing email consent",
+        "type": "boolean"
+    },
+    {
+        "name": "marketing_sms_consent",
+        "label": "Marketing sms consent",
+        "type": "boolean"
+    },
+    {
+        "name": "is_buyer",
+        "label": "Is buyer",
+        "type": "boolean"
+    },
+    {
+        "name": "is_gift_recipient",
+        "label": "Is gift recipient",
+        "type": "boolean"
+    },
+    {
+        "name": "is_loyalty_member",
+        "label": "Is loyalty member",
+        "type": "boolean"
+    },
+    {
+        "name": "is_coupon_claimer",
+        "label": "Is coupon claimer",
+        "type": "boolean"
+    },
+    {
+        "name": "is_internal",
+        "label": "Is internal",
+        "type": "boolean"
+    },
+    {
+        "name": "orders_count",
+        "label": "Orders count",
+        "type": "number"
+    },
+    {
+        "name": "total_spent",
+        "label": "Total spent",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "amount",
+                "label": "Amount",
+                "type": "text"
+            },
+            {
+                "name": "currency",
+                "label": "Currency",
+                "type": "text"
+            }
+        ]
+    },
+    {
+        "name": "last_activity_at",
+        "label": "Last activity at",
+        "type": "date"
+    },
+    {
+        "name": "created_at",
+        "label": "Created at",
+        "type": "date"
+    }
+]

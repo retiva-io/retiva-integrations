@@ -1,0 +1,44 @@
+[
+    {
+        "name": "status",
+        "type": "select",
+        "label": "Status",
+        "options": [
+            {
+                "label": "Expired",
+                "value": "expired"
+            },
+            {
+                "label": "Failed",
+                "value": "failed"
+            },
+            {
+                "label": "Paid",
+                "value": "paid"
+            },
+            {
+                "label": "Pending",
+                "value": "pending"
+            }
+        ]
+    },
+    {
+        "name": "store",
+        "type": "select",
+        "label": "Store",
+        "options": "rpc://listStores"
+    },
+    {
+        "name": "since",
+        "type": "date",
+        "label": "Created after",
+        "help": "Only return records created after this moment."
+    },
+    {
+        "name": "limit",
+        "type": "uinteger",
+        "label": "Limit",
+        "default": 10,
+        "help": "The maximum number of results Make returns during one execution cycle."
+    }
+]

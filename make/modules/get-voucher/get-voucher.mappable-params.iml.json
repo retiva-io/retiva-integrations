@@ -1,0 +1,9 @@
+[
+    {
+        "name": "code",
+        "type": "text",
+        "label": "Code",
+        "required": true,
+        "help": "The code printed on the voucher, ticket or coupon."
+    }
+]

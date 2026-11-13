@@ -1,0 +1,22 @@
+{
+    "url": "/v1/coupon-offers",
+    "method": "GET",
+    "qs": {
+        "status": "active",
+        "per_page": 100
+    },
+    "response": {
+        "iterate": "{{body.data}}",
+        "output": {
+            "label": "{{ifempty(item.name.en, ifempty(item.name.pl, item.name))}}",
+            "value": "{{item.uuid}}"
+        },
+        "limit": 500
+    },
+    "pagination": {
+        "qs": {
+            "cursor": "{{body.next_cursor}}"
+        },
+        "condition": "{{body.next_cursor}}"
+    }
+}

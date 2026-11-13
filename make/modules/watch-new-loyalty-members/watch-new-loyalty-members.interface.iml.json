@@ -1,0 +1,81 @@
+[
+    {
+        "name": "uuid",
+        "label": "ID",
+        "type": "uuid"
+    },
+    {
+        "name": "email",
+        "label": "Email",
+        "type": "email"
+    },
+    {
+        "name": "email_verified_at",
+        "label": "Email verified at",
+        "type": "date"
+    },
+    {
+        "name": "name",
+        "label": "Name",
+        "type": "text"
+    },
+    {
+        "name": "phone",
+        "label": "Phone",
+        "type": "text"
+    },
+    {
+        "name": "gender",
+        "label": "Gender",
+        "type": "text"
+    },
+    {
+        "name": "date_of_birth",
+        "label": "Date of birth",
+        "type": "date"
+    },
+    {
+        "name": "locale",
+        "label": "Locale",
+        "type": "text"
+    },
+    {
+        "name": "created_at",
+        "label": "Created at",
+        "type": "date"
+    },
+    {
+        "name": "program",
+        "label": "Program",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "uuid",
+                "label": "ID",
+                "type": "uuid"
+            },
+            {
+                "name": "slug",
+                "label": "Slug",
+                "type": "text"
+            },
+            {
+                "name": "name",
+                "label": "Name",
+                "type": "collection",
+                "spec": [
+                    {
+                        "name": "pl",
+                        "label": "Pl",
+                        "type": "text"
+                    },
+                    {
+                        "name": "en",
+                        "label": "En",
+                        "type": "text"
+                    }
+                ]
+            }
+        ]
+    }
+]

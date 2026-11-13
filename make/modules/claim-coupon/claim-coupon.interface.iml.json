@@ -1,0 +1,275 @@
+[
+    {
+        "name": "uuid",
+        "label": "ID",
+        "type": "uuid"
+    },
+    {
+        "name": "type",
+        "label": "Type",
+        "type": "text"
+    },
+    {
+        "name": "source",
+        "label": "Source",
+        "type": "text"
+    },
+    {
+        "name": "voucher_class",
+        "label": "Voucher class",
+        "type": "text"
+    },
+    {
+        "name": "name",
+        "label": "Name",
+        "type": "text"
+    },
+    {
+        "name": "code",
+        "label": "Code",
+        "type": "text"
+    },
+    {
+        "name": "status",
+        "label": "Status",
+        "type": "text"
+    },
+    {
+        "name": "price",
+        "label": "Price",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "amount",
+                "label": "Amount",
+                "type": "text"
+            },
+            {
+                "name": "currency",
+                "label": "Currency",
+                "type": "text"
+            }
+        ]
+    },
+    {
+        "name": "initial_value",
+        "label": "Initial value",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "amount",
+                "type": "text",
+                "label": "Amount in minor units"
+            },
+            {
+                "name": "currency",
+                "type": "text",
+                "label": "Currency"
+            }
+        ]
+    },
+    {
+        "name": "remaining_value",
+        "label": "Remaining value",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "amount",
+                "type": "text",
+                "label": "Amount in minor units"
+            },
+            {
+                "name": "currency",
+                "type": "text",
+                "label": "Currency"
+            }
+        ]
+    },
+    {
+        "name": "initial_redeems",
+        "label": "Initial redeems",
+        "type": "number"
+    },
+    {
+        "name": "remaining_redeems",
+        "label": "Remaining redeems",
+        "type": "number"
+    },
+    {
+        "name": "redeem_cooldown_hours",
+        "label": "Redeem cooldown hours",
+        "type": "number"
+    },
+    {
+        "name": "coupon_offer",
+        "label": "Coupon offer",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "uuid",
+                "label": "ID",
+                "type": "uuid"
+            },
+            {
+                "name": "slug",
+                "label": "Slug",
+                "type": "text"
+            },
+            {
+                "name": "name",
+                "label": "Name",
+                "type": "collection",
+                "spec": [
+                    {
+                        "name": "pl",
+                        "label": "Pl",
+                        "type": "text"
+                    },
+                    {
+                        "name": "en",
+                        "label": "En",
+                        "type": "text"
+                    }
+                ]
+            },
+            {
+                "name": "benefit_text",
+                "label": "Benefit text",
+                "type": "collection",
+                "spec": [
+                    {
+                        "name": "pl",
+                        "label": "Pl",
+                        "type": "text"
+                    },
+                    {
+                        "name": "en",
+                        "label": "En",
+                        "type": "text"
+                    }
+                ]
+            },
+            {
+                "name": "terms_text",
+                "label": "Terms text",
+                "type": "collection",
+                "spec": [
+                    {
+                        "name": "pl",
+                        "label": "Pl",
+                        "type": "text"
+                    },
+                    {
+                        "name": "en",
+                        "label": "En",
+                        "type": "text"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "event_name",
+        "label": "Event name",
+        "type": "text"
+    },
+    {
+        "name": "event_starts_at",
+        "label": "Event starts at",
+        "type": "date"
+    },
+    {
+        "name": "event_timezone",
+        "label": "Event timezone",
+        "type": "text"
+    },
+    {
+        "name": "event_venue",
+        "label": "Event venue",
+        "type": "any"
+    },
+    {
+        "name": "expires_at",
+        "label": "Expires at",
+        "type": "date"
+    },
+    {
+        "name": "redeemed_at",
+        "label": "Redeemed at",
+        "type": "date"
+    },
+    {
+        "name": "cancelled_at",
+        "label": "Cancelled at",
+        "type": "date"
+    },
+    {
+        "name": "created_at",
+        "label": "Created at",
+        "type": "date"
+    },
+    {
+        "name": "issuance",
+        "label": "Issuance",
+        "type": "any"
+    },
+    {
+        "name": "holder",
+        "label": "Holder",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "name",
+                "label": "Name",
+                "type": "text"
+            },
+            {
+                "name": "email",
+                "label": "Email",
+                "type": "email"
+            },
+            {
+                "name": "marketing_email_consent",
+                "label": "Marketing email consent",
+                "type": "boolean"
+            }
+        ]
+    },
+    {
+        "name": "is_gift",
+        "label": "Bought as a gift",
+        "type": "boolean"
+    },
+    {
+        "name": "gift_recipient_name",
+        "label": "Gift recipient name",
+        "type": "text"
+    },
+    {
+        "name": "store",
+        "label": "Store",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "uuid",
+                "label": "ID",
+                "type": "uuid"
+            },
+            {
+                "name": "slug",
+                "label": "Slug",
+                "type": "text"
+            },
+            {
+                "name": "name",
+                "label": "Name",
+                "type": "text"
+            }
+        ]
+    },
+    {
+        "name": "redemptions",
+        "label": "Redemptions",
+        "type": "array"
+    }
+]

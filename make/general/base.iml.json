@@ -1,0 +1,22 @@
+{
+    "baseUrl": "{{ifempty(connection.baseUrl, 'https://app.retiva.io/api')}}",
+    "headers": {
+        "authorization": "Bearer {{connection.apiKey}}",
+        "accept": "application/json"
+    },
+    "response": {
+        "error": {
+            "message": "[{{statusCode}}] {{body.error.message}}",
+            "401": {
+                "type": "InvalidAccessTokenError",
+                "message": "[401] Retiva refused the API key. It may have been revoked, or the account is switched off."
+            },
+            "403": {
+                "message": "[403] The API key lacks a permission this module needs. Create a key with the permission in Retiva under Settings > API keys. {{body.error.message}}"
+            }
+        }
+    },
+    "log": {
+        "sanitize": ["request.headers.authorization"]
+    }
+}

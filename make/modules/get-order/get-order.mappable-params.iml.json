@@ -1,0 +1,8 @@
+[
+    {
+        "name": "order",
+        "type": "text",
+        "label": "Order number or ID",
+        "required": true
+    }
+]

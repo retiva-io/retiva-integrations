@@ -1,0 +1,19 @@
+{
+    "url": "/v1/hooks",
+    "method": "POST",
+    "body": {
+        "event": "entitlement.fully_redeemed",
+        "target_url": "{{webhook.url}}"
+    },
+    "response": {
+        "data": {
+            "subscriptionId": "{{body.data.uuid}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization",
+            "response.body.data.secret"
+        ]
+    }
+}

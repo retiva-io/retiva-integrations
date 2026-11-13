@@ -1,0 +1,14 @@
+{
+    "url": "/v1/coupon-offers/{{parameters.offer}}/claims",
+    "method": "POST",
+    "body": {
+        "email": "{{parameters.email}}",
+        "first_name": "{{parameters.firstName}}",
+        "terms_accepted": "{{parameters.termsAccepted}}",
+        "marketing_email_consent": "{{parameters.marketingEmailConsent}}",
+        "locale": "{{parameters.locale}}"
+    },
+    "response": {
+        "output": "{{body.data}}"
+    }
+}

@@ -1,0 +1,398 @@
+[
+    {
+        "name": "uuid",
+        "label": "ID",
+        "type": "uuid"
+    },
+    {
+        "name": "order_number",
+        "label": "Order number",
+        "type": "text"
+    },
+    {
+        "name": "status",
+        "label": "Status",
+        "type": "text"
+    },
+    {
+        "name": "customer_name",
+        "label": "Customer name",
+        "type": "text"
+    },
+    {
+        "name": "customer_email",
+        "label": "Customer email",
+        "type": "email"
+    },
+    {
+        "name": "payment_channel",
+        "label": "Payment channel",
+        "type": "text"
+    },
+    {
+        "name": "expires_at",
+        "label": "Expires at",
+        "type": "date"
+    },
+    {
+        "name": "customer_phone",
+        "label": "Customer phone",
+        "type": "text"
+    },
+    {
+        "name": "marketing_email_consent",
+        "label": "Marketing email consent",
+        "type": "boolean"
+    },
+    {
+        "name": "marketing_sms_consent",
+        "label": "Marketing sms consent",
+        "type": "boolean"
+    },
+    {
+        "name": "total",
+        "label": "Total",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "amount",
+                "label": "Amount",
+                "type": "text"
+            },
+            {
+                "name": "currency",
+                "label": "Currency",
+                "type": "text"
+            }
+        ]
+    },
+    {
+        "name": "platform_fee",
+        "label": "Platform fee",
+        "type": "collection",
+        "spec": [
+            {
+                "name": "amount",
+                "label": "Amount",
+                "type": "text"
+            },
+            {
+                "name": "currency",
+                "label": "Currency",
+                "type": "text"
+            }
+        ]
+    },
+    {
+        "name": "paid_at",
+        "label": "Paid at",
+        "type": "date"
+    },
+    {
+        "name": "fulfilled_at",
+        "label": "Fulfilled at",
+        "type": "date"
+    },
+    {
+        "name": "created_at",
+        "label": "Created at",
+        "type": "date"
+    },
+    {
+        "name": "utm",
+        "label": "UTM parameters",
+        "type": "any"
+    },
+    {
+        "name": "buyer_note",
+        "label": "Buyer note",
+        "type": "text"
+    },
+    {
+        "name": "internal_note",
+        "label": "Internal note",
+        "type": "text"
+    },
+    {
+        "name": "internal_note_updated_at",
+        "label": "Internal note updated at",
+        "type": "date"
+    },
+    {
+        "name": "products",
+        "label": "Products",
+        "type": "array",
+        "spec": {
+            "type": "collection",
+            "spec": [
+                {
+                    "name": "uuid",
+                    "label": "ID",
+                    "type": "uuid"
+                },
+                {
+                    "name": "type",
+                    "label": "Type",
+                    "type": "text"
+                },
+                {
+                    "name": "name",
+                    "label": "Name",
+                    "type": "text"
+                },
+                {
+                    "name": "description",
+                    "label": "Description",
+                    "type": "text"
+                },
+                {
+                    "name": "price",
+                    "label": "Price",
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "amount",
+                            "label": "Amount",
+                            "type": "text"
+                        },
+                        {
+                            "name": "currency",
+                            "label": "Currency",
+                            "type": "text"
+                        }
+                    ]
+                },
+                {
+                    "name": "value",
+                    "label": "Value",
+                    "type": "collection",
+                    "spec": [
+                        {
+                            "name": "amount",
+                            "label": "Amount",
+                            "type": "text"
+                        },
+                        {
+                            "name": "currency",
+                            "label": "Currency",
+                            "type": "text"
+                        }
+                    ]
+                },
+                {
+                    "name": "quantity",
+                    "label": "Quantity",
+                    "type": "number"
+                },
+                {
+                    "name": "recipient_name",
+                    "label": "Recipient name",
+                    "type": "text"
+                },
+                {
+                    "name": "recipient_email",
+                    "label": "Recipient email",
+                    "type": "email"
+                },
+                {
+                    "name": "is_gift",
+                    "label": "Bought as a gift",
+                    "type": "boolean"
+                },
+                {
+                    "name": "gift_recipient_name",
+                    "label": "Gift recipient name",
+                    "type": "text"
+                },
+                {
+                    "name": "entitlements",
+                    "label": "Entitlements",
+                    "type": "array",
+                    "spec": {
+                        "type": "collection",
+                        "spec": [
+                            {
+                                "name": "uuid",
+                                "label": "ID",
+                                "type": "uuid"
+                            },
+                            {
+                                "name": "type",
+                                "label": "Type",
+                                "type": "text"
+                            },
+                            {
+                                "name": "source",
+                                "label": "Source",
+                                "type": "text"
+                            },
+                            {
+                                "name": "voucher_class",
+                                "label": "Voucher class",
+                                "type": "text"
+                            },
+                            {
+                                "name": "name",
+                                "label": "Name",
+                                "type": "text"
+                            },
+                            {
+                                "name": "code",
+                                "label": "Code",
+                                "type": "text"
+                            },
+                            {
+                                "name": "status",
+                                "label": "Status",
+                                "type": "text"
+                            },
+                            {
+                                "name": "price",
+                                "label": "Price",
+                                "type": "collection",
+                                "spec": [
+                                    {
+                                        "name": "amount",
+                                        "label": "Amount",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "currency",
+                                        "label": "Currency",
+                                        "type": "text"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "initial_value",
+                                "label": "Initial value",
+                                "type": "collection",
+                                "spec": [
+                                    {
+                                        "name": "amount",
+                                        "label": "Amount",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "currency",
+                                        "label": "Currency",
+                                        "type": "text"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "remaining_value",
+                                "label": "Remaining value",
+                                "type": "collection",
+                                "spec": [
+                                    {
+                                        "name": "amount",
+                                        "label": "Amount",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "currency",
+                                        "label": "Currency",
+                                        "type": "text"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "initial_redeems",
+                                "label": "Initial redeems",
+                                "type": "number"
+                            },
+                            {
+                                "name": "remaining_redeems",
+                                "label": "Remaining redeems",
+                                "type": "number"
+                            },
+                            {
+                                "name": "redeem_cooldown_hours",
+                                "label": "Redeem cooldown hours",
+                                "type": "number"
+                            },
+                            {
+                                "name": "event_name",
+                                "label": "Event name",
+                                "type": "text"
+                            },
+                            {
+                                "name": "event_starts_at",
+                                "label": "Event starts at",
+                                "type": "date"
+                            },
+                            {
+                                "name": "event_timezone",
+                                "label": "Event timezone",
+                                "type": "text"
+                            },
+                            {
+                                "name": "event_venue",
+                                "label": "Event venue",
+                                "type": "any"
+                            },
+                            {
+                                "name": "expires_at",
+                                "label": "Expires at",
+                                "type": "date"
+                            },
+                            {
+                                "name": "redeemed_at",
+                                "label": "Redeemed at",
+                                "type": "date"
+                            },
+                            {
+                                "name": "cancelled_at",
+                                "label": "Cancelled at",
+                                "type": "date"
+                            },
+                            {
+                                "name": "created_at",
+                                "label": "Created at",
+                                "type": "date"
+                            },
+                            {
+                                "name": "issuance",
+                                "label": "Issuance",
+                                "type": "any"
+                            },
+                            {
+                                "name": "holder",
+                                "label": "Holder",
+                                "type": "collection",
+                                "spec": [
+                                    {
+                                        "name": "name",
+                                        "label": "Name",
+                                        "type": "text"
+                                    },
+                                    {
+                                        "name": "email",
+                                        "label": "Email",
+                                        "type": "email"
+                                    },
+                                    {
+                                        "name": "marketing_email_consent",
+                                        "label": "Marketing email consent",
+                                        "type": "boolean"
+                                    }
+                                ]
+                            },
+                            {
+                                "name": "is_gift",
+                                "label": "Bought as a gift",
+                                "type": "boolean"
+                            },
+                            {
+                                "name": "gift_recipient_name",
+                                "label": "Gift recipient name",
+                                "type": "text"
+                            }
+                        ]
+                    }
+                }
+            ]
+        }
+    }
+]

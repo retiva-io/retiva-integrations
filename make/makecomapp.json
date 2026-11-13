@@ -1,0 +1,497 @@
+{
+    "fileVersion": 1,
+    "generalCodeFiles": {
+        "base": "general/base.iml.json",
+        "common": null,
+        "readme": "general/readme.md",
+        "groups": "modules/groups.json"
+    },
+    "components": {
+        "connection": {
+            "api-key": {
+                "label": "Retiva API key",
+                "connectionType": "basic",
+                "codeFiles": {
+                    "communication": "connections/api-key/api-key.communication.iml.json",
+                    "params": "connections/api-key/api-key.params.iml.json",
+                    "common": null
+                }
+            }
+        },
+        "webhook": {
+            "paid-orders": {
+                "label": "Watch paid orders",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/paid-orders/paid-orders.communication.iml.json",
+                    "params": "webhooks/paid-orders/paid-orders.params.iml.json",
+                    "attach": "webhooks/paid-orders/paid-orders.attach.iml.json",
+                    "detach": "webhooks/paid-orders/paid-orders.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            },
+            "issued-vouchers": {
+                "label": "Watch vouchers issued by staff",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/issued-vouchers/issued-vouchers.communication.iml.json",
+                    "params": "webhooks/issued-vouchers/issued-vouchers.params.iml.json",
+                    "attach": "webhooks/issued-vouchers/issued-vouchers.attach.iml.json",
+                    "detach": "webhooks/issued-vouchers/issued-vouchers.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            },
+            "redeemed-vouchers": {
+                "label": "Watch redeemed vouchers",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/redeemed-vouchers/redeemed-vouchers.communication.iml.json",
+                    "params": "webhooks/redeemed-vouchers/redeemed-vouchers.params.iml.json",
+                    "attach": "webhooks/redeemed-vouchers/redeemed-vouchers.attach.iml.json",
+                    "detach": "webhooks/redeemed-vouchers/redeemed-vouchers.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            },
+            "fully-redeemed-vouchers": {
+                "label": "Watch fully redeemed vouchers",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/fully-redeemed-vouchers/fully-redeemed-vouchers.communication.iml.json",
+                    "params": "webhooks/fully-redeemed-vouchers/fully-redeemed-vouchers.params.iml.json",
+                    "attach": "webhooks/fully-redeemed-vouchers/fully-redeemed-vouchers.attach.iml.json",
+                    "detach": "webhooks/fully-redeemed-vouchers/fully-redeemed-vouchers.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            },
+            "checked-in-tickets": {
+                "label": "Watch checked-in tickets",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/checked-in-tickets/checked-in-tickets.communication.iml.json",
+                    "params": "webhooks/checked-in-tickets/checked-in-tickets.params.iml.json",
+                    "attach": "webhooks/checked-in-tickets/checked-in-tickets.attach.iml.json",
+                    "detach": "webhooks/checked-in-tickets/checked-in-tickets.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            },
+            "new-loyalty-members": {
+                "label": "Watch new loyalty members",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/new-loyalty-members/new-loyalty-members.communication.iml.json",
+                    "params": "webhooks/new-loyalty-members/new-loyalty-members.params.iml.json",
+                    "attach": "webhooks/new-loyalty-members/new-loyalty-members.attach.iml.json",
+                    "detach": "webhooks/new-loyalty-members/new-loyalty-members.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            },
+            "loyalty-stamps": {
+                "label": "Watch loyalty stamps",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/loyalty-stamps/loyalty-stamps.communication.iml.json",
+                    "params": "webhooks/loyalty-stamps/loyalty-stamps.params.iml.json",
+                    "attach": "webhooks/loyalty-stamps/loyalty-stamps.attach.iml.json",
+                    "detach": "webhooks/loyalty-stamps/loyalty-stamps.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            },
+            "completed-loyalty-cards": {
+                "label": "Watch completed loyalty cards",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/completed-loyalty-cards/completed-loyalty-cards.communication.iml.json",
+                    "params": "webhooks/completed-loyalty-cards/completed-loyalty-cards.params.iml.json",
+                    "attach": "webhooks/completed-loyalty-cards/completed-loyalty-cards.attach.iml.json",
+                    "detach": "webhooks/completed-loyalty-cards/completed-loyalty-cards.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            },
+            "claimed-coupons": {
+                "label": "Watch claimed coupons",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/claimed-coupons/claimed-coupons.communication.iml.json",
+                    "params": "webhooks/claimed-coupons/claimed-coupons.params.iml.json",
+                    "attach": "webhooks/claimed-coupons/claimed-coupons.attach.iml.json",
+                    "detach": "webhooks/claimed-coupons/claimed-coupons.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            }
+        },
+        "module": {
+            "watchPaidOrders": {
+                "label": "Watch paid orders",
+                "description": "Triggers when a customer pays for an order in one of your stores.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "paid-orders",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-paid-orders/watch-paid-orders.communication.iml.json",
+                    "staticParams": "modules/watch-paid-orders/watch-paid-orders.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-paid-orders/watch-paid-orders.interface.iml.json",
+                    "samples": "modules/watch-paid-orders/watch-paid-orders.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "watchIssuedVouchers": {
+                "label": "Watch vouchers issued by staff",
+                "description": "Triggers when a staff member issues a voucher or ticket by hand: a comp, a counter sale or a batch. Storefront purchases arrive as paid orders.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "issued-vouchers",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-issued-vouchers/watch-issued-vouchers.communication.iml.json",
+                    "staticParams": "modules/watch-issued-vouchers/watch-issued-vouchers.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-issued-vouchers/watch-issued-vouchers.interface.iml.json",
+                    "samples": "modules/watch-issued-vouchers/watch-issued-vouchers.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "watchRedeemedVouchers": {
+                "label": "Watch redeemed vouchers",
+                "description": "Triggers each time a voucher is redeemed, in part or in full.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "redeemed-vouchers",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-redeemed-vouchers/watch-redeemed-vouchers.communication.iml.json",
+                    "staticParams": "modules/watch-redeemed-vouchers/watch-redeemed-vouchers.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-redeemed-vouchers/watch-redeemed-vouchers.interface.iml.json",
+                    "samples": "modules/watch-redeemed-vouchers/watch-redeemed-vouchers.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "watchFullyRedeemedVouchers": {
+                "label": "Watch fully redeemed vouchers",
+                "description": "Triggers when a voucher has nothing left: its whole value or every use is spent.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "fully-redeemed-vouchers",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-fully-redeemed-vouchers/watch-fully-redeemed-vouchers.communication.iml.json",
+                    "staticParams": "modules/watch-fully-redeemed-vouchers/watch-fully-redeemed-vouchers.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-fully-redeemed-vouchers/watch-fully-redeemed-vouchers.interface.iml.json",
+                    "samples": "modules/watch-fully-redeemed-vouchers/watch-fully-redeemed-vouchers.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "watchCheckedInTickets": {
+                "label": "Watch checked-in tickets",
+                "description": "Triggers when a ticket is checked in at the gate.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "checked-in-tickets",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-checked-in-tickets/watch-checked-in-tickets.communication.iml.json",
+                    "staticParams": "modules/watch-checked-in-tickets/watch-checked-in-tickets.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-checked-in-tickets/watch-checked-in-tickets.interface.iml.json",
+                    "samples": "modules/watch-checked-in-tickets/watch-checked-in-tickets.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "watchNewLoyaltyMembers": {
+                "label": "Watch new loyalty members",
+                "description": "Triggers when a customer joins a loyalty programme and confirms their email address.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "new-loyalty-members",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-new-loyalty-members/watch-new-loyalty-members.communication.iml.json",
+                    "staticParams": "modules/watch-new-loyalty-members/watch-new-loyalty-members.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-new-loyalty-members/watch-new-loyalty-members.interface.iml.json",
+                    "samples": "modules/watch-new-loyalty-members/watch-new-loyalty-members.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "watchLoyaltyStamps": {
+                "label": "Watch loyalty stamps",
+                "description": "Triggers when a stamp lands on a loyalty card.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "loyalty-stamps",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-loyalty-stamps/watch-loyalty-stamps.communication.iml.json",
+                    "staticParams": "modules/watch-loyalty-stamps/watch-loyalty-stamps.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-loyalty-stamps/watch-loyalty-stamps.interface.iml.json",
+                    "samples": "modules/watch-loyalty-stamps/watch-loyalty-stamps.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "watchCompletedLoyaltyCards": {
+                "label": "Watch completed loyalty cards",
+                "description": "Triggers when a loyalty card collects its last stamp.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "completed-loyalty-cards",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-completed-loyalty-cards/watch-completed-loyalty-cards.communication.iml.json",
+                    "staticParams": "modules/watch-completed-loyalty-cards/watch-completed-loyalty-cards.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-completed-loyalty-cards/watch-completed-loyalty-cards.interface.iml.json",
+                    "samples": "modules/watch-completed-loyalty-cards/watch-completed-loyalty-cards.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "watchClaimedCoupons": {
+                "label": "Watch claimed coupons",
+                "description": "Triggers when a customer claims a coupon and confirms their email address.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "claimed-coupons",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-claimed-coupons/watch-claimed-coupons.communication.iml.json",
+                    "staticParams": "modules/watch-claimed-coupons/watch-claimed-coupons.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-claimed-coupons/watch-claimed-coupons.interface.iml.json",
+                    "samples": "modules/watch-claimed-coupons/watch-claimed-coupons.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "issueVoucher": {
+                "label": "Create a voucher or ticket",
+                "description": "Issues vouchers or tickets of one of your products without a purchase, for example as a prize or an apology.",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/issue-voucher/issue-voucher.communication.iml.json",
+                    "staticParams": "modules/issue-voucher/issue-voucher.static-params.iml.json",
+                    "mappableParams": "modules/issue-voucher/issue-voucher.mappable-params.iml.json",
+                    "interface": "modules/issue-voucher/issue-voucher.interface.iml.json",
+                    "samples": "modules/issue-voucher/issue-voucher.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "redeemVoucher": {
+                "label": "Redeem a voucher or check in a ticket",
+                "description": "Redeems a voucher, checks a ticket in or records a coupon use, found by its code.",
+                "moduleType": "action",
+                "actionCrud": "update",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/redeem-voucher/redeem-voucher.communication.iml.json",
+                    "staticParams": "modules/redeem-voucher/redeem-voucher.static-params.iml.json",
+                    "mappableParams": "modules/redeem-voucher/redeem-voucher.mappable-params.iml.json",
+                    "interface": "modules/redeem-voucher/redeem-voucher.interface.iml.json",
+                    "samples": "modules/redeem-voucher/redeem-voucher.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "cancelRedemption": {
+                "label": "Cancel a redemption",
+                "description": "Undoes a redemption: gives value or uses back to a voucher, or undoes a ticket check-in or a coupon use.",
+                "moduleType": "action",
+                "actionCrud": "update",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/cancel-redemption/cancel-redemption.communication.iml.json",
+                    "staticParams": "modules/cancel-redemption/cancel-redemption.static-params.iml.json",
+                    "mappableParams": "modules/cancel-redemption/cancel-redemption.mappable-params.iml.json",
+                    "interface": "modules/cancel-redemption/cancel-redemption.interface.iml.json",
+                    "samples": "modules/cancel-redemption/cancel-redemption.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "claimCoupon": {
+                "label": "Claim a coupon for a customer",
+                "description": "Hands a coupon of one of your offers to a customer whose email address you have already verified. Retiva sends no confirmation email.",
+                "moduleType": "action",
+                "actionCrud": "create",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/claim-coupon/claim-coupon.communication.iml.json",
+                    "staticParams": "modules/claim-coupon/claim-coupon.static-params.iml.json",
+                    "mappableParams": "modules/claim-coupon/claim-coupon.mappable-params.iml.json",
+                    "interface": "modules/claim-coupon/claim-coupon.interface.iml.json",
+                    "samples": "modules/claim-coupon/claim-coupon.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "getVoucher": {
+                "label": "Get a voucher or ticket",
+                "description": "Finds a voucher, ticket or coupon by the code printed on it, with its balance and status.",
+                "moduleType": "action",
+                "actionCrud": "read",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-voucher/get-voucher.communication.iml.json",
+                    "staticParams": "modules/get-voucher/get-voucher.static-params.iml.json",
+                    "mappableParams": "modules/get-voucher/get-voucher.mappable-params.iml.json",
+                    "interface": "modules/get-voucher/get-voucher.interface.iml.json",
+                    "samples": "modules/get-voucher/get-voucher.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "getOrder": {
+                "label": "Get an order",
+                "description": "Gets an order by its number (such as ORD-RMTYHPY6) or ID.",
+                "moduleType": "action",
+                "actionCrud": "read",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/get-order/get-order.communication.iml.json",
+                    "staticParams": "modules/get-order/get-order.static-params.iml.json",
+                    "mappableParams": "modules/get-order/get-order.mappable-params.iml.json",
+                    "interface": "modules/get-order/get-order.interface.iml.json",
+                    "samples": "modules/get-order/get-order.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "searchOrders": {
+                "label": "Search orders",
+                "description": "Searches for orders, newest first.",
+                "moduleType": "search",
+                "actionCrud": null,
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/search-orders/search-orders.communication.iml.json",
+                    "staticParams": "modules/search-orders/search-orders.static-params.iml.json",
+                    "mappableParams": "modules/search-orders/search-orders.mappable-params.iml.json",
+                    "interface": "modules/search-orders/search-orders.interface.iml.json",
+                    "samples": "modules/search-orders/search-orders.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "searchCustomers": {
+                "label": "Search customers",
+                "description": "Searches for customers, newest first. Filter on the marketing consent before sending them marketing.",
+                "moduleType": "search",
+                "actionCrud": null,
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/search-customers/search-customers.communication.iml.json",
+                    "staticParams": "modules/search-customers/search-customers.static-params.iml.json",
+                    "mappableParams": "modules/search-customers/search-customers.mappable-params.iml.json",
+                    "interface": "modules/search-customers/search-customers.interface.iml.json",
+                    "samples": "modules/search-customers/search-customers.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "makeApiCall": {
+                "label": "Make an API call",
+                "description": "Performs an arbitrary authorized API call.",
+                "moduleType": "universal",
+                "actionCrud": null,
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/make-api-call/make-api-call.communication.iml.json",
+                    "staticParams": "modules/make-api-call/make-api-call.static-params.iml.json",
+                    "mappableParams": "modules/make-api-call/make-api-call.mappable-params.iml.json",
+                    "interface": "modules/make-api-call/make-api-call.interface.iml.json",
+                    "samples": "modules/make-api-call/make-api-call.samples.iml.json",
+                    "scope": null
+                }
+            }
+        },
+        "rpc": {
+            "listStores": {
+                "label": "List stores",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "rpcs/list-stores/list-stores.communication.iml.json",
+                    "params": "rpcs/list-stores/list-stores.params.iml.json"
+                }
+            },
+            "listProducts": {
+                "label": "List products",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "rpcs/list-products/list-products.communication.iml.json",
+                    "params": "rpcs/list-products/list-products.params.iml.json"
+                }
+            },
+            "listCouponOffers": {
+                "label": "List coupon offers",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "rpcs/list-coupon-offers/list-coupon-offers.communication.iml.json",
+                    "params": "rpcs/list-coupon-offers/list-coupon-offers.params.iml.json"
+                }
+            }
+        },
+        "function": {},
+        "endpoint": {}
+    },
+    "origins": [
+        {
+            "label": "Retiva (private app)",
+            "baseUrl": "https://eu1.make.com/api",
+            "appId": "retiva",
+            "appVersion": 1,
+            "idMapping": {
+                "connection": [],
+                "module": [],
+                "function": [],
+                "rpc": [],
+                "webhook": [],
+                "endpoint": []
+            },
+            "apikeyFile": "../.secrets/apikey"
+        }
+    ]
+}

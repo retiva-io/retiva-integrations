@@ -1,0 +1,56 @@
+{
+    "uuid": "01a1d14c-2c0f-7022-adb3-1f9858ac26ec",
+    "type": "coupon",
+    "source": "claim",
+    "voucher_class": null,
+    "name": "Rabat studencki -15%",
+    "code": "DG44US",
+    "status": "issued",
+    "price": {
+        "amount": "0",
+        "currency": "PLN"
+    },
+    "initial_value": null,
+    "remaining_value": null,
+    "initial_redeems": null,
+    "remaining_redeems": null,
+    "redeem_cooldown_hours": 24,
+    "coupon_offer": {
+        "uuid": "01a1d14c-2c04-7312-9791-415c8a913b34",
+        "slug": "student-discount-15",
+        "name": {
+            "pl": "Rabat studencki -15%",
+            "en": "Student discount -15%"
+        },
+        "benefit_text": {
+            "pl": "-15% na całe zamówienie",
+            "en": "-15% on the whole order"
+        },
+        "terms_text": {
+            "pl": "Za okazaniem ważnej legitymacji studenckiej. Nie łączy się z innymi promocjami, nie obejmuje alkoholu.",
+            "en": "On showing a valid student card. Not combined with other promotions, excludes alcohol."
+        }
+    },
+    "event_name": null,
+    "event_starts_at": null,
+    "event_timezone": null,
+    "event_venue": null,
+    "expires_at": "2027-06-30T21:59:59+00:00",
+    "redeemed_at": null,
+    "cancelled_at": null,
+    "created_at": "2026-11-11T09:08:00+00:00",
+    "issuance": null,
+    "holder": {
+        "name": null,
+        "email": "natalia.ue@example.com",
+        "marketing_email_consent": false
+    },
+    "is_gift": false,
+    "gift_recipient_name": null,
+    "store": {
+        "uuid": "01a1d14c-1a98-70ff-b4dc-ac358db445f7",
+        "slug": "the-cartel",
+        "name": "The Cartel"
+    },
+    "redemptions": []
+}

@@ -1,0 +1,33 @@
+[
+    {
+        "name": "marketingEmailConsent",
+        "type": "boolean",
+        "label": "Opted in to marketing emails only",
+        "help": "Yes returns only customers who agreed to receive marketing emails."
+    },
+    {
+        "name": "email",
+        "type": "email",
+        "label": "Email",
+        "help": "Only the customer with exactly this address."
+    },
+    {
+        "name": "store",
+        "type": "select",
+        "label": "Store",
+        "options": "rpc://listStores"
+    },
+    {
+        "name": "since",
+        "type": "date",
+        "label": "Created after",
+        "help": "Only return records created after this moment."
+    },
+    {
+        "name": "limit",
+        "type": "uinteger",
+        "label": "Limit",
+        "default": 10,
+        "help": "The maximum number of results Make returns during one execution cycle."
+    }
+]

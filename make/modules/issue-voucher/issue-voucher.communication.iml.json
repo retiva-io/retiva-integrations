@@ -1,0 +1,21 @@
+{
+    "url": "/v1/entitlements/issue",
+    "method": "POST",
+    "headers": {
+        "Idempotency-Key": "{{if(parameters.idempotencyKey, 'make:issue:' + parameters.idempotencyKey, undefined)}}"
+    },
+    "body": {
+        "store_product_uuid": "{{parameters.product}}",
+        "price_option_uuid": "{{parameters.priceOptionId}}",
+        "quantity": "{{parameters.quantity}}",
+        "holder_name": "{{parameters.holderName}}",
+        "holder_email": "{{parameters.holderEmail}}",
+        "reason": "{{parameters.reason}}",
+        "note": "{{parameters.note}}"
+    },
+    "response": {
+        "output": {
+            "vouchers": "{{body.data}}"
+        }
+    }
+}

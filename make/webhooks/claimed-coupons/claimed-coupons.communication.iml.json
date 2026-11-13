@@ -1,0 +1,4 @@
+{
+    "output": "{{body.data}}",
+    "condition": "{{body.event = 'coupon.claimed'}}"
+}

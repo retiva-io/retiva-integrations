@@ -1,0 +1,20 @@
+{
+    "url": "/v1/entitlements/lookup",
+    "method": "GET",
+    "qs": {
+        "code": "{{trim(parameters.code)}}"
+    },
+    "response": {
+        "valid": {
+            "condition": "{{length(body.data) > 0}}"
+        },
+        "error": {
+            "200": {
+                "type": "DataError",
+                "message": "No voucher, ticket or coupon has the code {{parameters.code}}."
+            },
+            "message": "[{{statusCode}}] {{body.error.message}}"
+        },
+        "output": "{{first(body.data)}}"
+    }
+}

@@ -1,0 +1,42 @@
+[
+    {
+        "name": "code",
+        "type": "text",
+        "label": "Code",
+        "required": true,
+        "help": "The code printed on the voucher, ticket or coupon."
+    },
+    {
+        "name": "amount",
+        "type": "number",
+        "label": "Amount",
+        "help": "Monetary vouchers only: the amount in the voucher's currency, for example `30.50`."
+    },
+    {
+        "name": "uses",
+        "type": "uinteger",
+        "label": "Uses",
+        "help": "Experience vouchers only: how many uses. One when left empty."
+    },
+    {
+        "name": "location",
+        "type": "uuid",
+        "label": "Location ID",
+        "advanced": true,
+        "help": "The ID of the place the voucher is redeemed at. Needed only when the store has more than one location."
+    },
+    {
+        "name": "receiptNumber",
+        "type": "text",
+        "label": "Receipt number",
+        "advanced": true,
+        "help": "The fiscal receipt issued for what the guest consumed, when you record one."
+    },
+    {
+        "name": "idempotencyKey",
+        "type": "text",
+        "label": "Idempotency key",
+        "advanced": true,
+        "help": "Recommended. Map a value that is unique to this run, such as the ID of the record that started the scenario. If the module runs again with the same key, Retiva answers with the first result instead of doing the work twice. Keys are remembered for 24 hours."
+    }
+]

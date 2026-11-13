@@ -1,0 +1,39 @@
+[
+    {
+        "label": "Orders",
+        "modules": ["watchPaidOrders", "searchOrders", "getOrder"]
+    },
+    {
+        "label": "Vouchers and tickets",
+        "modules": [
+            "watchIssuedVouchers",
+            "watchRedeemedVouchers",
+            "watchFullyRedeemedVouchers",
+            "watchCheckedInTickets",
+            "issueVoucher",
+            "getVoucher",
+            "redeemVoucher",
+            "cancelRedemption"
+        ]
+    },
+    {
+        "label": "Coupons",
+        "modules": ["watchClaimedCoupons", "claimCoupon"]
+    },
+    {
+        "label": "Loyalty",
+        "modules": [
+            "watchNewLoyaltyMembers",
+            "watchLoyaltyStamps",
+            "watchCompletedLoyaltyCards"
+        ]
+    },
+    {
+        "label": "Customers",
+        "modules": ["searchCustomers"]
+    },
+    {
+        "label": "Other",
+        "modules": ["makeApiCall"]
+    }
+]
