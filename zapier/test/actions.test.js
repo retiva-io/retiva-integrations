@@ -286,6 +286,73 @@ describe('searches', () => {
     });
 });
 
+describe('find_customer', () => {
+    const { perform } = App.searches.find_customer.operation;
+
+    it('finds the customer with exactly this address, consents included', async () => {
+        nock(BASE)
+            .get(`${API}/customers`)
+            .query({ email: 'ada@example.com', per_page: 1 })
+            .reply(200, {
+                data: [
+                    {
+                        uuid: 'cus-1',
+                        email: 'ada@example.com',
+                        marketing_email_consent: false,
+                    },
+                ],
+                next_cursor: null,
+            });
+
+        expect(
+            await appTester(perform, {
+                authData,
+                inputData: { email: ' ada@example.com ' },
+            }),
+        ).toEqual([
+            {
+                uuid: 'cus-1',
+                email: 'ada@example.com',
+                marketing_email_consent: false,
+                id: 'cus-1',
+            },
+        ]);
+    });
+
+    it('finds nothing for an address Retiva has not seen', async () => {
+        nock(BASE)
+            .get(`${API}/customers`)
+            .query({ email: 'nobody@example.com', per_page: 1 })
+            .reply(200, { data: [], next_cursor: null });
+
+        expect(
+            await appTester(perform, {
+                authData,
+                inputData: { email: 'nobody@example.com' },
+            }),
+        ).toEqual([]);
+    });
+
+    it('says which permission is missing when the key cannot read customers', async () => {
+        nock(BASE)
+            .get(`${API}/customers`)
+            .query(true)
+            .reply(403, {
+                error: {
+                    code: 'forbidden',
+                    message: 'This action is unauthorized.',
+                },
+            });
+
+        await expect(
+            appTester(perform, {
+                authData,
+                inputData: { email: 'ada@example.com' },
+            }),
+        ).rejects.toThrow(/lacks a permission/);
+    });
+});
+
 describe('toMinorUnits', () => {
     const z = { errors: { Error } };
 

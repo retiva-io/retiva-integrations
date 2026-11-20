@@ -24,10 +24,12 @@ const EVENTS = {
     voucher_issued: 'entitlement.issued',
     voucher_redeemed: 'entitlement.redeemed',
     voucher_fully_redeemed: 'entitlement.fully_redeemed',
+    redemption_cancelled: 'entitlement.redemption_cancelled',
     ticket_checked_in: 'ticket.checked_in',
     loyalty_member_enrolled: 'loyalty.member_enrolled',
     loyalty_stamp_added: 'loyalty.stamp_added',
     loyalty_card_completed: 'loyalty.card_completed',
+    loyalty_reward_issued: 'loyalty.reward_issued',
     coupon_claimed: 'coupon.claimed',
 };
 

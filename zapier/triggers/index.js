@@ -51,6 +51,15 @@ const hooks = [
         sample: entitlement,
     }),
     hookTrigger({
+        key: 'redemption_cancelled',
+        noun: 'Voucher',
+        label: 'Redemption Cancelled',
+        description:
+            'Triggers when a redemption is undone: value or uses go back to a voucher, or a ticket check-in is reversed.',
+        event: 'entitlement.redemption_cancelled',
+        sample: entitlement,
+    }),
+    hookTrigger({
         key: 'ticket_checked_in',
         noun: 'Ticket',
         label: 'Ticket Checked In',
@@ -82,6 +91,15 @@ const hooks = [
         description: 'Triggers when a loyalty card collects its last stamp.',
         event: 'loyalty.card_completed',
         sample: loyaltyCard,
+    }),
+    hookTrigger({
+        key: 'loyalty_reward_issued',
+        noun: 'Reward',
+        label: 'Loyalty Reward Issued',
+        description:
+            'Triggers when a completed loyalty card earns its reward voucher.',
+        event: 'loyalty.reward_issued',
+        sample: entitlement,
     }),
     hookTrigger({
         key: 'coupon_claimed',

@@ -30,11 +30,13 @@ npm run validate  # the app's structure against Zapier's schema
 ### What it offers
 
 - **Triggers** (instant, REST hooks): Order Paid, Voucher or Ticket Issued by
-  Staff, Voucher Redeemed, Voucher Fully Redeemed, Ticket Checked In, New
-  Loyalty Member, Loyalty Stamp Added, Loyalty Card Completed, Coupon Claimed.
+  Staff, Voucher Redeemed, Voucher Fully Redeemed, Redemption Cancelled, Ticket
+  Checked In, New Loyalty Member, Loyalty Stamp Added, Loyalty Card Completed,
+  Loyalty Reward Issued, Coupon Claimed.
 - **Actions:** Issue Voucher or Ticket, Redeem Voucher or Check In Ticket,
   Cancel Redemption, Claim Coupon for Customer.
-- **Searches:** Find Voucher, Ticket or Coupon by Code; Find Order.
+- **Searches:** Find Voucher, Ticket or Coupon by Code; Find Order; Find
+  Customer by Email (needs the key's "Read customers" permission).
 
 ### How it talks to Retiva
 
