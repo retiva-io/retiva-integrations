@@ -29,7 +29,7 @@ const hooks = [
         noun: 'Voucher',
         label: 'Voucher or Ticket Issued by Staff',
         description:
-            'Triggers when a staff member issues a voucher or ticket by hand: a comp, a counter sale or a batch. Storefront purchases arrive as Order Paid.',
+            'Triggers when a staff member issues a voucher or ticket free of charge: a comp, one or a whole batch. Sales arrive as Order Paid, counter sales included.',
         event: 'entitlement.issued',
         sample: issuedEntitlement,
     }),

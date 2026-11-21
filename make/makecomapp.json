@@ -166,7 +166,7 @@
             },
             "watchIssuedVouchers": {
                 "label": "Watch vouchers issued by staff",
-                "description": "Triggers when a staff member issues a voucher or ticket by hand: a comp, a counter sale or a batch. Storefront purchases arrive as paid orders.",
+                "description": "Triggers when a staff member issues a voucher or ticket free of charge: a comp, one or a whole batch. Sales arrive as paid orders, counter sales included.",
                 "moduleType": "instant_trigger",
                 "actionCrud": null,
                 "webhook": "issued-vouchers",

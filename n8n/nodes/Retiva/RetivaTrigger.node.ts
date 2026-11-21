@@ -140,7 +140,7 @@ export class RetivaTrigger implements INodeType {
 						name: 'Voucher or Ticket Issued by Staff',
 						value: 'entitlement.issued',
 						description:
-							'A staff member issued a voucher or ticket by hand. Storefront purchases arrive as Order Paid.',
+							'A staff member issued a voucher or ticket free of charge. Sales arrive as Order Paid, counter sales included.',
 					},
 					{
 						name: 'Voucher Redeemed',
