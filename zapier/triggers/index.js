@@ -38,7 +38,7 @@ const hooks = [
         noun: 'Voucher',
         label: 'Voucher Redeemed',
         description:
-            'Triggers when a voucher is redeemed, in part or in full.',
+            'Triggers when a voucher or coupon is redeemed: every redemption, the one that uses it up included. Ticket check-ins arrive as Ticket Checked In.',
         event: 'entitlement.redeemed',
         sample: entitlement,
     }),
@@ -47,7 +47,7 @@ const hooks = [
         noun: 'Voucher',
         label: 'Voucher Fully Redeemed',
         description:
-            'Triggers when a voucher has nothing left: its whole value or every use is spent.',
+            'Triggers when a redemption leaves nothing on a voucher: its whole value or every use is spent. The same redemption also triggers Voucher Redeemed.',
         event: 'entitlement.fully_redeemed',
         sample: entitlement,
     }),

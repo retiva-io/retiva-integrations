@@ -183,7 +183,7 @@
             },
             "watchRedeemedVouchers": {
                 "label": "Watch redeemed vouchers",
-                "description": "Triggers each time a voucher is redeemed, in part or in full.",
+                "description": "Triggers each time a voucher or coupon is redeemed, the redemption that uses it up included. Ticket check-ins arrive as their own event.",
                 "moduleType": "instant_trigger",
                 "actionCrud": null,
                 "webhook": "redeemed-vouchers",
