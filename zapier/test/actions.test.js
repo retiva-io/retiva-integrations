@@ -250,7 +250,13 @@ describe('searches', () => {
 
         expect(
             await appTester(perform, { authData, inputData: { code: 'ABCD' } }),
-        ).toEqual([{ ...monetary, id: 'e-1' }]);
+        ).toEqual([
+            {
+                ...monetary,
+                price: { ...monetary.price, decimal: '100.00' },
+                id: 'e-1',
+            },
+        ]);
         expect(
             await appTester(perform, { authData, inputData: { code: 'NOPE' } }),
         ).toEqual([]);

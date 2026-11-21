@@ -33,7 +33,7 @@ npm run validate  # the app's structure against Zapier's schema
   Staff, Voucher Redeemed, Voucher Fully Redeemed, Redemption Cancelled, Ticket
   Checked In, New Loyalty Member, Loyalty Stamp Added, Loyalty Card Completed,
   Loyalty Reward Issued, Coupon Claimed.
-- **Actions:** Issue Voucher or Ticket, Redeem Voucher or Check In Ticket,
+- **Actions:** Issue Voucher or Ticket, Redeem Voucher or Check in Ticket,
   Cancel Redemption, Claim Coupon for Customer.
 - **Searches:** Find Voucher, Ticket or Coupon by Code; Find Order; Find
   Customer by Email (needs the key's "Read customers" permission).

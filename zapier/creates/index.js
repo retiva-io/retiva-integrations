@@ -9,8 +9,11 @@ const {
     redemptionBody,
 } = require('../lib/entitlements');
 
-const entitlement = require('../samples/entitlement.json');
+const entitlement = require('../samples/issuedEntitlement.json');
 const coupon = require('../samples/coupon.json');
+
+// What the issue action answers with: the same voucher, issued through the API.
+const issued = withId({ ...entitlement, source: 'api' });
 
 const CODE_FIELD = {
     key: 'code',
@@ -73,14 +76,16 @@ const issueVoucher = {
                 type: 'string',
                 required: true,
                 dynamic: 'product_list.id.name',
+                altersDynamicFields: true,
             },
             {
                 key: 'price_option_uuid',
-                label: 'Price Option ID',
+                label: 'Price Option',
                 type: 'string',
                 required: false,
+                dynamic: 'price_option_list.id.name',
                 helpText:
-                    "Needed only when the product is sold in more than one value. The ids are listed with the product in Retiva's API.",
+                    'Needed only when the product is sold in more than one value or variant. Pick the product first.',
             },
             {
                 key: 'quantity',
@@ -152,7 +157,7 @@ const issueVoucher = {
             // whole set beside it for a quantity above one.
             return { ...issued[0], issued };
         },
-        sample: { ...withId(entitlement), issued: [withId(entitlement)] },
+        sample: { ...issued, issued: [issued] },
     },
 };
 
@@ -160,7 +165,7 @@ const redeemVoucher = {
     key: 'redeem_voucher',
     noun: 'Voucher',
     display: {
-        label: 'Redeem Voucher or Check In Ticket',
+        label: 'Redeem Voucher or Check in Ticket',
         description:
             'Redeems a voucher, checks a ticket in or records a coupon use, found by its code.',
     },

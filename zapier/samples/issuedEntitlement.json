@@ -1,0 +1,51 @@
+{
+    "uuid": "01a1d14c-3f6e-71c2-8a4b-5d2c9e7f1a30",
+    "type": "monetary_voucher",
+    "source": "manual",
+    "voucher_class": "mpv",
+    "name": "Voucher 200 zł",
+    "code": "K7WQ2M",
+    "status": "issued",
+    "price": {
+        "amount": "0",
+        "currency": "PLN"
+    },
+    "initial_value": {
+        "amount": "20000",
+        "currency": "PLN"
+    },
+    "remaining_value": {
+        "amount": "20000",
+        "currency": "PLN"
+    },
+    "initial_redeems": null,
+    "remaining_redeems": null,
+    "redeem_cooldown_hours": null,
+    "event_name": null,
+    "event_starts_at": null,
+    "event_timezone": null,
+    "event_venue": null,
+    "expires_at": "2027-11-12T10:15:00+00:00",
+    "redeemed_at": null,
+    "cancelled_at": null,
+    "created_at": "2026-11-12T10:15:00+00:00",
+    "issuance": {
+        "reason": "complaint",
+        "note": "Apology for a cancelled booking.",
+        "batch_uuid": null,
+        "batch_reference": null
+    },
+    "holder": {
+        "name": "Anna Kowalska",
+        "email": "anna.kowalska@example.com",
+        "marketing_email_consent": false
+    },
+    "is_gift": false,
+    "gift_recipient_name": null,
+    "store": {
+        "uuid": "01a1d14c-1a98-70ff-b4dc-ac358db445f7",
+        "slug": "the-cartel",
+        "name": "The Cartel"
+    },
+    "redemptions": []
+}

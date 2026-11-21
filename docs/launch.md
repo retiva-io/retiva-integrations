@@ -73,8 +73,9 @@ coupons **Coupon Claimed**, where the consent is
    `customer_name`, `customer_email` and the total.
 
 Amounts arrive in minor units (`total.amount` is `4000` for 40.00, with
-`total.currency` beside it). Divide by 100 in a formatter step or in the
-sheet.
+`total.currency` beside it). On Zapier every amount also carries the main
+unit as `decimal` (`total.decimal` is `40.00`): map that one. On Make and
+n8n divide by 100 in the scenario or in the sheet.
 
 ### Redeemed voucher to Slack
 

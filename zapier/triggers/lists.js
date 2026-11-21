@@ -1,6 +1,7 @@
 'use strict';
 
 const { url, localised } = require('../lib/api');
+const { toDecimal } = require('../lib/money');
 
 const MAX_PAGES = 10;
 
@@ -47,7 +48,43 @@ const listTrigger = ({ key, noun, path, query, name }) => ({
     },
 });
 
+/**
+ * The values or variants one product is sold in, for the issue action: the
+ * list follows the product picked above it and is empty until one is.
+ */
+const priceOptionList = {
+    key: 'price_option_list',
+    noun: 'Price Option',
+    display: {
+        label: 'List Price Options',
+        description: 'Lists the price options of one of your products.',
+        hidden: true,
+    },
+    operation: {
+        perform: async (z, bundle) => {
+            const product = bundle.inputData.store_product_uuid;
+
+            if (!product) {
+                return [];
+            }
+
+            const response = await z.request({
+                url: url(`/products/${encodeURIComponent(product)}`),
+            });
+
+            return (response.json.data.price_options || []).map((option) => ({
+                id: option.uuid,
+                name:
+                    localised(option.label) ||
+                    `${toDecimal(option.value || option.price)} ${(option.value || option.price).currency}`,
+            }));
+        },
+        sample: { id: '9b1deb4d-3b7d-4bad-9bdd-2b0d7b3dcb6d', name: 'Sample' },
+    },
+};
+
 module.exports = [
+    priceOptionList,
     listTrigger({
         key: 'store_list',
         noun: 'Store',

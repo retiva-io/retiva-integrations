@@ -251,4 +251,47 @@ describe('dropdown lists', () => {
 
         expect(result).toEqual([{ id: 'o-1', name: 'Student discount' }]);
     });
+
+    it('lists the price options of the chosen product by variant or value', async () => {
+        nock(BASE)
+            .get(`${API}/products/p-1`)
+            .reply(200, {
+                data: {
+                    uuid: 'p-1',
+                    price_options: [
+                        {
+                            uuid: 'po-1',
+                            label: { pl: '60 minut', en: '60 minutes' },
+                            value: null,
+                            price: { amount: '25000', currency: 'PLN' },
+                        },
+                        {
+                            uuid: 'po-2',
+                            label: null,
+                            value: { amount: '10000', currency: 'PLN' },
+                            price: { amount: '9000', currency: 'PLN' },
+                        },
+                    ],
+                },
+            });
+
+        const result = await appTester(
+            App.triggers.price_option_list.operation.perform,
+            { authData, inputData: { store_product_uuid: 'p-1' } },
+        );
+
+        expect(result).toEqual([
+            { id: 'po-1', name: '60 minutes' },
+            { id: 'po-2', name: '100.00 PLN' },
+        ]);
+    });
+
+    it('lists no price options until a product is picked', async () => {
+        const result = await appTester(
+            App.triggers.price_option_list.operation.perform,
+            { authData, inputData: { store_product_uuid: '' } },
+        );
+
+        expect(result).toEqual([]);
+    });
 });

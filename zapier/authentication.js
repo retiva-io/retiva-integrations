@@ -21,7 +21,7 @@ module.exports = {
             type: 'password',
             required: true,
             helpText:
-                'Create a key in Retiva under **Settings → API keys** and paste it here. It starts with `rk_live_` and is shown only once. Tick the permissions your Zaps need; triggers also need **Manage webhooks**.',
+                '[Create a key in Retiva](https://app.retiva.io/admin/settings/api-keys?for=zapier) (Settings → API keys) and paste it here. It starts with `rk_live_` and is shown only once. Tick the permissions your Zaps need; triggers also need **Manage webhooks**.',
         },
     ],
     test,

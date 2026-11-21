@@ -13,6 +13,9 @@ module.exports = {
     version,
     platformVersion,
     authentication,
+    // Empty optional fields reach the code as they are; every step already
+    // treats an empty value as "not given".
+    flags: { cleanInputData: false },
     beforeRequest: [addAuthorisation],
     afterResponse: [raiseApiErrors],
     triggers,

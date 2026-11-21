@@ -2,11 +2,14 @@
 
 const { url } = require('./api');
 const { header, isAuthentic } = require('./signature');
+const { withDecimalAmounts } = require('./money');
 
 /**
- * Zapier wants an `id` on every item; Retiva's objects carry a `uuid`.
+ * A Retiva object as a Zap step hands it on: Zapier wants an `id` on every
+ * item (Retiva's objects carry a `uuid`), and a Zap owner wants amounts in
+ * the main unit beside the API's minor units.
  */
-const withId = (item) => ({ ...item, id: item.uuid });
+const withId = (item) => ({ ...withDecimalAmounts(item), id: item.uuid });
 
 /**
  * A trigger backed by one Retiva webhook event (REST hooks): Zapier

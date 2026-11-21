@@ -5,6 +5,7 @@ const lists = require('./lists');
 
 const order = require('../samples/order.json');
 const entitlement = require('../samples/entitlement.json');
+const issuedEntitlement = require('../samples/issuedEntitlement.json');
 const coupon = require('../samples/coupon.json');
 const loyaltyMember = require('../samples/loyaltyMember.json');
 const loyaltyCard = require('../samples/loyaltyCard.json');
@@ -30,14 +31,14 @@ const hooks = [
         description:
             'Triggers when a staff member issues a voucher or ticket by hand: a comp, a counter sale or a batch. Storefront purchases arrive as Order Paid.',
         event: 'entitlement.issued',
-        sample: entitlement,
+        sample: issuedEntitlement,
     }),
     hookTrigger({
         key: 'voucher_redeemed',
         noun: 'Voucher',
         label: 'Voucher Redeemed',
         description:
-            'Triggers each time a voucher is redeemed, in part or in full.',
+            'Triggers when a voucher is redeemed, in part or in full.',
         event: 'entitlement.redeemed',
         sample: entitlement,
     }),
