@@ -145,7 +145,8 @@ export class RetivaTrigger implements INodeType {
 					{
 						name: 'Voucher Redeemed',
 						value: 'entitlement.redeemed',
-						description: 'A voucher or coupon was redeemed: every redemption, the last one included',
+						description:
+							'A voucher or coupon was redeemed: every redemption, the last one included',
 					},
 				],
 			},

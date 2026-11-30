@@ -1,6 +1,13 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-import { getManyProperties, idProperty, programFilter, sinceFilter, storeFilter } from './common';
+import {
+	getManyProperties,
+	idProperty,
+	locatorProperty,
+	programFilter,
+	sinceFilter,
+	storeFilter,
+} from './common';
 
 function readOperations(resource: string, singular: string, plural: string): INodeProperties {
 	return {
@@ -34,6 +41,8 @@ export const orderDescription: INodeProperties[] = [
 		'orderId',
 		'Order Number or ID',
 		'The order number customers see (such as ORD-RMTYHPY6) or the order ID',
+		['get'],
+		'e.g. ORD-RMTYHPY6',
 	),
 	...getManyProperties('order', [
 		sinceFilter,
@@ -62,7 +71,7 @@ export const customerDescription: INodeProperties[] = [
 			displayName: 'Email',
 			name: 'email',
 			type: 'string',
-			placeholder: 'name@email.com',
+			placeholder: 'e.g. nathan@example.com',
 			default: '',
 			description: 'Only return the customer with exactly this email address',
 		},
@@ -86,7 +95,7 @@ export const loyaltyMemberDescription: INodeProperties[] = [
 			displayName: 'Email',
 			name: 'email',
 			type: 'string',
-			placeholder: 'name@email.com',
+			placeholder: 'e.g. nathan@example.com',
 			default: '',
 			description: 'Only return members with exactly this email address',
 		},
@@ -130,12 +139,18 @@ export const loyaltyCardDescription: INodeProperties[] = [
 
 export const productDescription: INodeProperties[] = [
 	readOperations('product', 'a product', 'products'),
-	idProperty('product', 'productId', 'Product ID', 'The ID of the product'),
+	locatorProperty('productId', 'Product', 'searchProducts', 'The product to get', {
+		resource: ['product'],
+		operation: ['get'],
+	}),
 	...getManyProperties('product', [sinceFilter, storeFilter]),
 ];
 
 export const storeDescription: INodeProperties[] = [
 	readOperations('store', 'a store', 'stores'),
-	idProperty('store', 'storeId', 'Store ID', 'The ID of the store'),
+	locatorProperty('storeId', 'Store', 'searchStores', 'The store to get', {
+		resource: ['store'],
+		operation: ['get'],
+	}),
 	...getManyProperties('store', [sinceFilter]),
 ];

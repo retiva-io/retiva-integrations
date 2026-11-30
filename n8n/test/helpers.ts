@@ -32,15 +32,29 @@ export function fakeContext(
 	const staticData = options.staticData ?? {};
 	const parameters = options.parameters ?? {};
 
+	// What n8n does with `extractValue`: a resource locator gives up its value.
+	const read = (name: string, extract?: { extractValue?: boolean }) => {
+		const value = parameters[name];
+
+		return extract?.extractValue && value && typeof value === 'object' && '__rl' in value
+			? (value as IDataObject).value
+			: value;
+	};
+
 	const context = {
 		requests,
 		staticData,
 		getCredentials: async () => ({ apiKey: 'rk_live_test', baseUrl: `${BASE_URL}/` }),
 		getNode: () => ({ id: 'node-1', name: 'Retiva', type: 'n8n-nodes-retiva.retiva' }),
 		getInputData: () => (options.items ?? [{}]).map((json) => ({ json })),
-		getNodeParameter: (name: string, _itemIndex?: unknown, fallback?: unknown) =>
-			name in parameters ? parameters[name] : fallback,
-		getCurrentNodeParameter: (name: string) => parameters[name],
+		getNodeParameter: (
+			name: string,
+			_itemIndex?: unknown,
+			fallback?: unknown,
+			extract?: { extractValue?: boolean },
+		) => (name in parameters ? read(name, extract) : fallback),
+		getCurrentNodeParameter: (name: string, extract?: { extractValue?: boolean }) =>
+			read(name, extract),
 		continueOnFail: () => options.continueOnFail ?? false,
 		getExecutionId: () => options.executionId as string,
 		evaluateExpression: () => options.runIndex ?? 0,

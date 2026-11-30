@@ -60,8 +60,39 @@ retries a delivery, so a workflow can drop one it has already handled.
   workflow again is a new execution and does the work again; map your own
   **Idempotency Key** (the ID of the record that started the workflow) when
   that must be covered too.
+- **Simplify** is on by default: every operation that returns a record gives
+  its ten most used fields, with amounts in the main unit (`"70.50"` beside a
+  `currency`) and nested records reduced to their ID. Switch it off to get
+  everything the API returns, amounts as `{ amount, currency }` in minor units
+  included.
+- A store, a product and a coupon offer are picked **From List** (type to
+  narrow it) or given **By ID**; map an expression into the ID mode.
 - Personal data (customers, consents) leaves Retiva for wherever the workflow
   sends it. The merchant decides where it may go.
+
+## Example workflows
+
+**Log every sale in a spreadsheet.** _Retiva Trigger_ on **Order Paid** →
+_Google Sheets_ → **Append Row**. Map `data.order_number`, `data.paid_at`,
+`data.customer_name` and `data.total.amount` (minor units: divide by 100 in
+an expression, `{{ $json.data.total.amount / 100 }}`).
+
+**Thank a guest after their visit.** _Retiva Trigger_ on **Voucher Fully
+Redeemed** → _Retiva_ → **Voucher or Ticket: Get** with `data.uuid` and
+Simplify off, to read the holder → _Gmail_ → **Send** to `holder.email`.
+
+**Reward a review with a voucher.** Any trigger that carries the reviewer's
+address (a form, a webhook, a CRM) → _Retiva_ → **Voucher or Ticket: Issue**:
+pick the product from the list, set **Holder Email** to the address and
+**Reason** to Gift. Retiva e-mails the voucher; the item carries its `code`.
+
+**Check a voucher from a chat or a till.** A _Webhook_ that receives a code →
+_Retiva_ → **Voucher or Ticket: Find by Code** → _Respond to Webhook_ with
+`status` and `remaining_value`. No item comes out when nobody holds the code,
+so add an _If_ on an empty result.
+
+The API behind the node is documented at
+[app.retiva.io/docs/api](https://app.retiva.io/docs/api).
 
 ## Development
 
@@ -80,8 +111,8 @@ from GitHub Actions with npm provenance, so nothing is published from a
 laptop. Bump `version` in `package.json`, commit, then tag and push:
 
 ```bash
-git tag n8n-0.1.0
-git push origin n8n-0.1.0
+git tag n8n-0.1.1
+git push origin n8n-0.1.1
 ```
 
 `.github/workflows/n8n-publish.yml` lints, builds and publishes. It needs npm

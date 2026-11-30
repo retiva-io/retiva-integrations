@@ -322,40 +322,178 @@ describe('failures', () => {
 	});
 });
 
-describe('dropdowns', () => {
-	const { loadOptions } = node.methods;
-	const asLoader = (context: unknown) => context as ILoadOptionsFunctions;
+const fromList = (value: string): IDataObject => ({ __rl: true, mode: 'list', value });
 
-	it('lists products of the chosen store by their names', async () => {
+describe('lists to pick from', () => {
+	const { loadOptions, listSearch } = node.methods;
+	const asLoader = (context: unknown) => context as ILoadOptionsFunctions;
+	const products = () => ({
+		data: [
+			{ uuid: 'p1', name: { pl: 'Masaż', en: 'Massage' } },
+			{ uuid: 'p2', name: { pl: 'Kolacja' } },
+		],
+		next_cursor: null,
+	});
+
+	it('lists the products of the store chosen for issuing, by their names', async () => {
 		const context = fakeContext({
-			parameters: { store: 'store-1' },
-			respond: () => ({
-				data: [
-					{ uuid: 'p1', name: { pl: 'Masaż', en: 'Massage' } },
-					{ uuid: 'p2', name: { pl: 'Kolacja' } },
-				],
-				next_cursor: null,
-			}),
+			parameters: { operation: 'issue', store: fromList('store-1') },
+			respond: products,
 		});
 
-		await expect(loadOptions.getProducts.call(asLoader(context))).resolves.toEqual([
-			{ name: 'Massage', value: 'p1' },
-			{ name: 'Kolacja', value: 'p2' },
-		]);
+		await expect(listSearch.searchProducts.call(asLoader(context))).resolves.toEqual({
+			results: [
+				{ name: 'Massage', value: 'p1' },
+				{ name: 'Kolacja', value: 'p2' },
+			],
+		});
 		expect(context.requests[0].qs).toEqual({ store: 'store-1', per_page: 100 });
 	});
 
-	it('lists stores and the offers that can be claimed', async () => {
+	it('narrows a list to what was typed, whatever the case', async () => {
+		const context = fakeContext({ parameters: { operation: 'get' }, respond: products });
+
+		await expect(listSearch.searchProducts.call(asLoader(context), ' KOLA ')).resolves.toEqual({
+			results: [{ name: 'Kolacja', value: 'p2' }],
+		});
+		expect(context.requests[0].qs).toEqual({ per_page: 100 });
+	});
+
+	it('offers only the offers open for claiming when a coupon is claimed', async () => {
+		const claiming = fakeContext({ parameters: { operation: 'claim' } });
+		const reading = fakeContext({ parameters: { operation: 'get' } });
+
+		await listSearch.searchCouponOffers.call(asLoader(claiming));
+		await listSearch.searchCouponOffers.call(asLoader(reading));
+
+		expect(claiming.requests[0].qs).toEqual({ status: 'active', per_page: 100 });
+		expect(reading.requests[0].qs).toEqual({ per_page: 100 });
+	});
+
+	it('lists stores for the locator and for the store filter', async () => {
 		const context = fakeContext({
 			respond: () => ({ data: [{ uuid: 's1', name: 'The Cartel' }], next_cursor: null }),
 		});
 
+		await expect(listSearch.searchStores.call(asLoader(context))).resolves.toEqual({
+			results: [{ name: 'The Cartel', value: 's1' }],
+		});
 		await expect(loadOptions.getStores.call(asLoader(context))).resolves.toEqual([
 			{ name: 'The Cartel', value: 's1' },
 		]);
-		await loadOptions.getCouponOffers.call(asLoader(context));
+	});
 
-		expect(path(context.requests[1])).toBe('/coupon-offers');
-		expect(context.requests[1].qs).toEqual({ status: 'active', per_page: 100 });
+	it('reads the record a locator points at', async () => {
+		const { context } = await run({
+			parameters: { resource: 'product', operation: 'get', productId: fromList('prod-1') },
+			respond: () => ({ data: { uuid: 'prod-1' } }),
+		});
+
+		expect(path(context.requests[0])).toBe('/products/prod-1');
+	});
+});
+
+describe('simplifying', () => {
+	const full = voucher({
+		status: 'issued',
+		name: 'Massage',
+		initial_value: { amount: '10000', currency: 'PLN' },
+		remaining_value: { amount: '7050', currency: 'PLN' },
+		remaining_redeems: null,
+		expires_at: '2027-11-26T00:00:00+00:00',
+		holder: { name: 'Ada', email: 'ada@example.com' },
+		store: { uuid: 'store-1' },
+		redemptions: [],
+	});
+
+	it('returns the ten fields of a voucher with amounts in the main unit', async () => {
+		const { json } = await run({
+			parameters: { resource: 'voucher', operation: 'lookup', code: 'ABC-123', simplify: true },
+			respond: () => ({ data: [full] }),
+		});
+
+		expect(json).toEqual([
+			{
+				uuid: 'ent-1',
+				code: 'ABC-123',
+				type: 'monetary_voucher',
+				status: 'issued',
+				name: 'Massage',
+				initial_value: '100.00',
+				remaining_value: '70.50',
+				currency: 'PLN',
+				remaining_redeems: null,
+				expires_at: '2027-11-26T00:00:00+00:00',
+			},
+		]);
+	});
+
+	it('returns everything when switched off', async () => {
+		const { json } = await run({
+			parameters: { resource: 'voucher', operation: 'lookup', code: 'ABC-123', simplify: false },
+			respond: () => ({ data: [full] }),
+		});
+
+		expect(json).toEqual([full]);
+	});
+
+	it('shortens the coupon a claim returns as a voucher, not as an offer', async () => {
+		const { json } = await run({
+			parameters: {
+				resource: 'couponOffer',
+				operation: 'claim',
+				offer: fromList('offer-1'),
+				email: 'ada@example.com',
+				termsAccepted: true,
+				marketingEmailConsent: false,
+				simplify: true,
+			},
+			respond: () => ({ data: voucher({ type: 'coupon', code: 'CPN-1', remaining_redeems: 1 }) }),
+		});
+
+		expect(json[0]).toMatchObject({ code: 'CPN-1', type: 'coupon', remaining_redeems: 1 });
+		expect(Object.keys(json[0])).toHaveLength(10);
+	});
+
+	it('flattens an order, a product name and the records a card belongs to', async () => {
+		const order = await run({
+			parameters: { resource: 'order', operation: 'get', orderId: 'ORD-1', simplify: true },
+			respond: () => ({
+				data: { uuid: 'o1', order_number: 'ORD-1', total: { amount: '500', currency: 'GBP' } },
+			}),
+		});
+		const product = await run({
+			parameters: { resource: 'product', operation: 'getAll', limit: 1, simplify: true },
+			respond: () => ({
+				data: [{ uuid: 'p1', name: { pl: 'Masaż' }, price: null, store: { uuid: 's1' } }],
+			}),
+		});
+		const card = await run({
+			parameters: {
+				resource: 'loyaltyCard',
+				operation: 'get',
+				loyaltyCardId: 'c1',
+				simplify: true,
+			},
+			respond: () => ({ data: { uuid: 'c1', member: { uuid: 'm1' }, program: { uuid: 'g1' } } }),
+		});
+
+		expect(order.json[0]).toMatchObject({ total: '5.00', currency: 'GBP', paid_at: null });
+		expect(product.json[0]).toMatchObject({ name: 'Masaż', price: null, store_uuid: 's1' });
+		expect(card.json[0]).toMatchObject({ member_uuid: 'm1', program_uuid: 'g1' });
+	});
+
+	it('leaves the redemptions of a voucher as they are', async () => {
+		const { json } = await run({
+			parameters: {
+				resource: 'voucher',
+				operation: 'getRedemptions',
+				voucherId: 'ent-1',
+				simplify: true,
+			},
+			respond: () => ({ data: [{ uuid: 'r1', amount: { amount: '100', currency: 'PLN' } }] }),
+		});
+
+		expect(json).toEqual([{ uuid: 'r1', amount: { amount: '100', currency: 'PLN' } }]);
 	});
 });

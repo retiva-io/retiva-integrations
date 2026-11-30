@@ -1,6 +1,12 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-import { getManyProperties, idProperty, sinceFilter, storeFilter } from './common';
+import {
+	getManyProperties,
+	locatorProperty,
+	simplifyProperty,
+	sinceFilter,
+	storeFilter,
+} from './common';
 
 export const couponOfferDescription: INodeProperties[] = [
 	{
@@ -32,7 +38,13 @@ export const couponOfferDescription: INodeProperties[] = [
 		],
 		default: 'getAll',
 	},
-	idProperty('couponOffer', 'couponOfferId', 'Coupon Offer ID', 'The ID of the coupon offer'),
+	locatorProperty(
+		'couponOfferId',
+		'Coupon Offer',
+		'searchCouponOffers',
+		'The coupon offer to get',
+		{ resource: ['couponOffer'], operation: ['get'] },
+	),
 	...getManyProperties('couponOffer', [
 		sinceFilter,
 		{
@@ -49,22 +61,18 @@ export const couponOfferDescription: INodeProperties[] = [
 		},
 		storeFilter,
 	]),
-	{
-		displayName: 'Coupon Offer Name or ID',
-		name: 'offer',
-		type: 'options',
-		typeOptions: { loadOptionsMethod: 'getCouponOffers' },
-		required: true,
-		default: '',
-		description:
-			'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
-		displayOptions: { show: { resource: ['couponOffer'], operation: ['claim'] } },
-	},
+	locatorProperty(
+		'offer',
+		'Coupon Offer',
+		'searchCouponOffers',
+		'The offer the coupon comes from. The list shows the offers open for claiming.',
+		{ resource: ['couponOffer'], operation: ['claim'] },
+	),
 	{
 		displayName: 'Customer Email',
 		name: 'email',
 		type: 'string',
-		placeholder: 'name@email.com',
+		placeholder: 'e.g. nathan@example.com',
 		required: true,
 		default: '',
 		description:
@@ -102,6 +110,7 @@ export const couponOfferDescription: INodeProperties[] = [
 				name: 'firstName',
 				type: 'string',
 				default: '',
+				placeholder: 'e.g. Nathan',
 			},
 			{
 				displayName: 'Language',
@@ -116,4 +125,5 @@ export const couponOfferDescription: INodeProperties[] = [
 			},
 		],
 	},
+	simplifyProperty('couponOffer', ['claim']),
 ];

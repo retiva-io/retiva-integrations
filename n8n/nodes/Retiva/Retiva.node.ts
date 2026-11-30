@@ -3,6 +3,7 @@ import type {
 	IExecuteFunctions,
 	ILoadOptionsFunctions,
 	INodeExecutionData,
+	INodeListSearchResult,
 	INodePropertyOptions,
 	INodeType,
 	INodeTypeDescription,
@@ -28,6 +29,7 @@ import {
 	retivaApiRequest,
 	retivaApiRequestAllItems,
 } from './GenericFunctions';
+import { simplify } from './simplify';
 
 /**
  * Where each resource lives in the API, and the parameter its "Get" reads.
@@ -79,6 +81,32 @@ async function loadOptions(
 		value: item.uuid as string,
 	}));
 }
+
+/**
+ * The records of a list a resource locator offers, narrowed to the ones
+ * whose name holds what the user typed.
+ */
+async function searchList(
+	this: ILoadOptionsFunctions,
+	path: string,
+	filter?: string,
+	qs: IDataObject = {},
+): Promise<INodeListSearchResult> {
+	const options = await loadOptions.call(this, path, qs);
+	const needle = (filter ?? '').trim().toLowerCase();
+
+	return {
+		results: needle
+			? options.filter((option) => option.name.toLowerCase().includes(needle))
+			: options,
+	};
+}
+
+/**
+ * The operations whose answer is a voucher, ticket or coupon, whatever
+ * resource they sit under.
+ */
+const RETURNS_VOUCHER = ['lookup', 'issue', 'redeem', 'cancelRedemption', 'claim'];
 
 export class Retiva implements INodeType {
 	description: INodeTypeDescription = {
@@ -135,15 +163,40 @@ export class Retiva implements INodeType {
 			async getStores(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
 				return await loadOptions.call(this, '/stores');
 			},
-
-			async getProducts(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
-				const store = this.getCurrentNodeParameter('store') as string | undefined;
-
-				return await loadOptions.call(this, '/products', store ? { store } : {});
+		},
+		listSearch: {
+			async searchStores(
+				this: ILoadOptionsFunctions,
+				filter?: string,
+			): Promise<INodeListSearchResult> {
+				return await searchList.call(this, '/stores', filter);
 			},
 
-			async getCouponOffers(this: ILoadOptionsFunctions): Promise<INodePropertyOptions[]> {
-				return await loadOptions.call(this, '/coupon-offers', { status: 'active' });
+			async searchProducts(
+				this: ILoadOptionsFunctions,
+				filter?: string,
+			): Promise<INodeListSearchResult> {
+				// Only "Issue" has a store beside the product; "Get" lists them all.
+				const store =
+					this.getCurrentNodeParameter('operation') === 'issue'
+						? (this.getCurrentNodeParameter('store', { extractValue: true }) as string | undefined)
+						: undefined;
+
+				return await searchList.call(this, '/products', filter, store ? { store } : {});
+			},
+
+			async searchCouponOffers(
+				this: ILoadOptionsFunctions,
+				filter?: string,
+			): Promise<INodeListSearchResult> {
+				const claiming = this.getCurrentNodeParameter('operation') === 'claim';
+
+				return await searchList.call(
+					this,
+					'/coupon-offers',
+					filter,
+					claiming ? { status: 'active' } : {},
+				);
 			},
 		},
 	};
@@ -166,7 +219,9 @@ export class Retiva implements INodeType {
 
 					result = await retivaApiRequestAllItems.call(this, path, listQuery(filters), limit);
 				} else if (operation === 'get') {
-					const id = this.getNodeParameter(idParameter, i) as string;
+					const id = this.getNodeParameter(idParameter, i, undefined, {
+						extractValue: true,
+					}) as string;
 					const response = await retivaApiRequest.call(
 						this,
 						'GET',
@@ -191,7 +246,9 @@ export class Retiva implements INodeType {
 				} else if (resource === 'voucher' && operation === 'issue') {
 					const additionalFields = this.getNodeParameter('additionalFields', i, {});
 					const body: IDataObject = {
-						store_product_uuid: this.getNodeParameter('product', i) as string,
+						store_product_uuid: this.getNodeParameter('product', i, undefined, {
+							extractValue: true,
+						}) as string,
 						quantity: this.getNodeParameter('quantity', i) as number,
 					};
 
@@ -278,7 +335,9 @@ export class Retiva implements INodeType {
 					const response = await retivaApiRequest.call(
 						this,
 						'POST',
-						`/coupon-offers/${encodeURIComponent(this.getNodeParameter('offer', i) as string)}/claims`,
+						`/coupon-offers/${encodeURIComponent(
+							this.getNodeParameter('offer', i, undefined, { extractValue: true }) as string,
+						)}/claims`,
 						body,
 					);
 
@@ -289,6 +348,10 @@ export class Retiva implements INodeType {
 						`The operation "${operation}" is not supported for the resource "${resource}"`,
 						{ itemIndex: i },
 					);
+				}
+
+				if (operation !== 'getRedemptions' && this.getNodeParameter('simplify', i, false)) {
+					result = simplify(RETURNS_VOUCHER.includes(operation) ? 'voucher' : resource, result);
 				}
 
 				returnData.push(

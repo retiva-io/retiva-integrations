@@ -1,6 +1,13 @@
 import type { INodeProperties } from 'n8n-workflow';
 
-import { getManyProperties, idProperty, sinceFilter, storeFilter } from './common';
+import {
+	getManyProperties,
+	idProperty,
+	locatorProperty,
+	simplifyProperty,
+	sinceFilter,
+	storeFilter,
+} from './common';
 
 const WRITES = ['issue', 'redeem', 'cancelRedemption'];
 const BY_CODE = ['lookup', 'redeem', 'cancelRedemption'];
@@ -100,6 +107,7 @@ export const voucherDescription: INodeProperties[] = [
 		type: 'string',
 		required: true,
 		default: '',
+		placeholder: 'e.g. ZDQNDT',
 		description: 'The code printed on the voucher, ticket or coupon',
 		displayOptions: { show: { resource: ['voucher'], operation: BY_CODE } },
 	},
@@ -108,7 +116,7 @@ export const voucherDescription: INodeProperties[] = [
 		name: 'amount',
 		type: 'string',
 		default: '',
-		placeholder: '30.50',
+		placeholder: 'e.g. 30.50',
 		description: "Monetary vouchers only: the amount in the voucher's currency",
 		displayOptions: { show: { resource: ['voucher'], operation: REDEMPTIONS } },
 	},
@@ -121,27 +129,18 @@ export const voucherDescription: INodeProperties[] = [
 		description: 'Experience vouchers only: how many uses',
 		displayOptions: { show: { resource: ['voucher'], operation: REDEMPTIONS } },
 	},
-	{
-		displayName: 'Store Name or ID',
-		name: 'store',
-		type: 'options',
-		typeOptions: { loadOptionsMethod: 'getStores' },
-		default: '',
-		description:
-			'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
-		displayOptions: { show: { resource: ['voucher'], operation: ['issue'] } },
-	},
-	{
-		displayName: 'Product Name or ID',
-		name: 'product',
-		type: 'options',
-		typeOptions: { loadOptionsMethod: 'getProducts', loadOptionsDependsOn: ['store'] },
-		required: true,
-		default: '',
-		description:
-			'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
-		displayOptions: { show: { resource: ['voucher'], operation: ['issue'] } },
-	},
+	locatorProperty(
+		'store',
+		'Store',
+		'searchStores',
+		'Narrows the product list to one store. Leave empty to see the products of every store.',
+		{ resource: ['voucher'], operation: ['issue'] },
+		false,
+	),
+	locatorProperty('product', 'Product', 'searchProducts', 'The product to issue', {
+		resource: ['voucher'],
+		operation: ['issue'],
+	}),
 	{
 		displayName: 'Quantity',
 		name: 'quantity',
@@ -163,7 +162,7 @@ export const voucherDescription: INodeProperties[] = [
 				displayName: 'Holder Email',
 				name: 'holderEmail',
 				type: 'string',
-				placeholder: 'name@email.com',
+				placeholder: 'e.g. nathan@example.com',
 				default: '',
 				description: 'Retiva sends the voucher to this address',
 			},
@@ -172,6 +171,7 @@ export const voucherDescription: INodeProperties[] = [
 				name: 'holderName',
 				type: 'string',
 				default: '',
+				placeholder: 'e.g. Nathan Smith',
 			},
 			{
 				displayName: 'Note',
@@ -239,4 +239,5 @@ export const voucherDescription: INodeProperties[] = [
 			'Optional. Retiva already answers a retry of this step with the first result. Map a value of your own (such as the ID of the record that started the workflow) to also cover a re-run of the whole workflow. Keys are remembered for 24 hours.',
 		displayOptions: { show: { resource: ['voucher'], operation: WRITES } },
 	},
+	simplifyProperty('voucher', ['lookup', 'issue', 'redeem', 'cancelRedemption']),
 ];

@@ -23,6 +23,7 @@ export const programFilter: INodeProperties = {
 	name: 'program',
 	type: 'string',
 	default: '',
+	placeholder: 'e.g. coffee-card',
 	description: 'The ID or slug of a loyalty programme',
 };
 
@@ -35,6 +36,7 @@ export function idProperty(
 	displayName: string,
 	description: string,
 	operations: string[] = ['get'],
+	placeholder = 'e.g. 01a1fa8c-395f-713b-9909-42dc46d35cc1',
 ): INodeProperties {
 	return {
 		displayName,
@@ -42,7 +44,59 @@ export function idProperty(
 		type: 'string',
 		required: true,
 		default: '',
+		placeholder,
 		description,
+		displayOptions: { show: { resource: [resource], operation: operations } },
+	};
+}
+
+/**
+ * A record picked from a list or given by its ID.
+ */
+export function locatorProperty(
+	name: string,
+	displayName: string,
+	searchListMethod: string,
+	description: string,
+	show: { resource: string[]; operation: string[] },
+	required = true,
+): INodeProperties {
+	return {
+		displayName,
+		name,
+		type: 'resourceLocator',
+		default: { mode: 'list', value: '' },
+		required,
+		description,
+		modes: [
+			{
+				displayName: 'From List',
+				name: 'list',
+				type: 'list',
+				typeOptions: { searchListMethod, searchable: true },
+			},
+			{
+				displayName: 'By ID',
+				name: 'id',
+				type: 'string',
+				placeholder: 'e.g. 01a1fa8c-395f-713b-9909-42dc46d35cc1',
+			},
+		],
+		displayOptions: { show },
+	};
+}
+
+/**
+ * The switch between the short form of a record and everything the API
+ * returns.
+ */
+export function simplifyProperty(resource: string, operations: string[]): INodeProperties {
+	return {
+		displayName: 'Simplify',
+		name: 'simplify',
+		type: 'boolean',
+		default: true,
+		description: 'Whether to return a simplified version of the response instead of the raw data',
 		displayOptions: { show: { resource: [resource], operation: operations } },
 	};
 }
@@ -81,5 +135,6 @@ export function getManyProperties(resource: string, filters: INodeProperties[]):
 			options: filters,
 			displayOptions: { show },
 		},
+		simplifyProperty(resource, ['get', 'getAll']),
 	];
 }
