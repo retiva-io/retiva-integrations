@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-retiva",
-	"version": "0.1.1",
+	"version": "0.1.2",
 	"description": "Retiva for n8n: vouchers, tickets, loyalty and coupons",
 	"license": "MIT",
 	"homepage": "https://github.com/retiva-io/retiva-integrations/tree/main/n8n#readme",
@@ -14,7 +14,7 @@
 	],
 	"author": {
 		"name": "Retiva",
-		"email": "info@retiva.io"
+		"email": "francesco@retiva.io"
 	},
 	"repository": {
 		"type": "git",

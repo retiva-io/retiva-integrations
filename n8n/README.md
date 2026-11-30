@@ -111,8 +111,8 @@ from GitHub Actions with npm provenance, so nothing is published from a
 laptop. Bump `version` in `package.json`, commit, then tag and push:
 
 ```bash
-git tag n8n-0.1.1
-git push origin n8n-0.1.1
+git tag n8n-0.1.2
+git push origin n8n-0.1.2
 ```
 
 `.github/workflows/n8n-publish.yml` lints, builds and publishes. It needs npm
