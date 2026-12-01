@@ -65,8 +65,10 @@ retries a delivery, so a workflow can drop one it has already handled.
   `currency`) and nested records reduced to their ID. Switch it off to get
   everything the API returns, amounts as `{ amount, currency }` in minor units
   included.
-- A store, a product and a coupon offer are picked **From List** (type to
-  narrow it) or given **By ID**; map an expression into the ID mode.
+- A store, a product, a price option and a coupon offer are picked **From
+  List** (type to narrow it) or given **By ID**; map an expression into the
+  ID mode. **Price Option** is needed only for a product sold in more than
+  one value or variant, and lists the options of the product chosen above.
 - Personal data (customers, consents) leaves Retiva for wherever the workflow
   sends it. The merchant decides where it may go.
 
@@ -111,8 +113,8 @@ from GitHub Actions with npm provenance, so nothing is published from a
 laptop. Bump `version` in `package.json`, commit, then tag and push:
 
 ```bash
-git tag n8n-0.1.2
-git push origin n8n-0.1.2
+git tag n8n-0.1.3
+git push origin n8n-0.1.3
 ```
 
 `.github/workflows/n8n-publish.yml` lints, builds and publishes. It needs npm

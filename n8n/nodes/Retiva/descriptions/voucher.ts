@@ -141,6 +141,14 @@ export const voucherDescription: INodeProperties[] = [
 		resource: ['voucher'],
 		operation: ['issue'],
 	}),
+	locatorProperty(
+		'priceOption',
+		'Price Option',
+		'searchPriceOptions',
+		'Needed only when the product is sold in more than one value or variant. The list shows the options of the product chosen above.',
+		{ resource: ['voucher'], operation: ['issue'] },
+		false,
+	),
 	{
 		displayName: 'Quantity',
 		name: 'quantity',
@@ -178,14 +186,6 @@ export const voucherDescription: INodeProperties[] = [
 				name: 'note',
 				type: 'string',
 				default: '',
-			},
-			{
-				displayName: 'Price Option ID',
-				name: 'priceOptionId',
-				type: 'string',
-				default: '',
-				description:
-					'Needed only when the product is sold in more than one value. The IDs are listed with the product.',
 			},
 			{
 				displayName: 'Reason',

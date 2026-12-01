@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-retiva",
-	"version": "0.1.2",
+	"version": "0.1.3",
 	"description": "Retiva for n8n: vouchers, tickets, loyalty and coupons",
 	"license": "MIT",
 	"homepage": "https://github.com/retiva-io/retiva-integrations/tree/main/n8n#readme",

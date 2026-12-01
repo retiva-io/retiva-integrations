@@ -158,6 +158,27 @@ describe('issuing', () => {
 		expect(json).toEqual([{ uuid: 'e1' }, { uuid: 'e2' }]);
 	});
 
+	it('issues at the price option picked from the list', async () => {
+		const { context } = await run({
+			parameters: { ...parameters, priceOption: fromList('opt-2') },
+			respond: () => ({ data: [{ uuid: 'e1' }] }),
+		});
+
+		expect(context.requests[0].body).toMatchObject({ price_option_uuid: 'opt-2' });
+	});
+
+	it('still reads the price option a workflow saved as an additional field', async () => {
+		const { context } = await run({
+			parameters: {
+				...parameters,
+				additionalFields: { ...parameters.additionalFields, priceOptionId: 'opt-1' },
+			},
+			respond: () => ({ data: [{ uuid: 'e1' }] }),
+		});
+
+		expect(context.requests[0].body).toMatchObject({ price_option_uuid: 'opt-1' });
+	});
+
 	it('gives every input item its own key', async () => {
 		const { context } = await run({
 			parameters,
@@ -357,6 +378,43 @@ describe('lists to pick from', () => {
 			results: [{ name: 'Kolacja', value: 'p2' }],
 		});
 		expect(context.requests[0].qs).toEqual({ per_page: 100 });
+	});
+
+	it('lists the price options of the chosen product, by variant name or amount', async () => {
+		const context = fakeContext({
+			parameters: { operation: 'issue', product: fromList('p1') },
+			respond: () => ({
+				data: {
+					uuid: 'p1',
+					price_options: [
+						{ uuid: 'o1', label: null, value: { amount: '10000', currency: 'PLN' } },
+						{
+							uuid: 'o2',
+							label: { en: '60 min' },
+							value: null,
+							price: { amount: '25000', currency: 'PLN' },
+						},
+					],
+				},
+			}),
+		});
+
+		await expect(listSearch.searchPriceOptions.call(asLoader(context))).resolves.toEqual({
+			results: [
+				{ name: '100.00 PLN', value: 'o1' },
+				{ name: '60 min', value: 'o2' },
+			],
+		});
+		expect(context.requests[0].url ?? context.requests[0].uri).toContain('/products/p1');
+	});
+
+	it('lists no price options until a product is chosen', async () => {
+		const context = fakeContext({ parameters: { operation: 'issue', product: fromList('') } });
+
+		await expect(listSearch.searchPriceOptions.call(asLoader(context))).resolves.toEqual({
+			results: [],
+		});
+		expect(context.requests).toHaveLength(0);
 	});
 
 	it('offers only the offers open for claiming when a coupon is claimed', async () => {

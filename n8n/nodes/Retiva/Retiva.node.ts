@@ -29,7 +29,7 @@ import {
 	retivaApiRequest,
 	retivaApiRequestAllItems,
 } from './GenericFunctions';
-import { simplify } from './simplify';
+import { simplify, toDecimal } from './simplify';
 
 /**
  * Where each resource lives in the API, and the parameter its "Get" reads.
@@ -100,6 +100,16 @@ async function searchList(
 			? options.filter((option) => option.name.toLowerCase().includes(needle))
 			: options,
 	};
+}
+
+/**
+ * A price option as the merchant knows it: the variant's name ("60 min"),
+ * or the amount of a monetary option ("100.00 PLN").
+ */
+function priceOptionName(option: IDataObject): string {
+	const amount = (option.value ?? option.price) as { amount: string; currency: string };
+
+	return localised(option.label) || `${toDecimal(amount.amount)} ${amount.currency}`;
 }
 
 /**
@@ -185,6 +195,37 @@ export class Retiva implements INodeType {
 				return await searchList.call(this, '/products', filter, store ? { store } : {});
 			},
 
+			async searchPriceOptions(
+				this: ILoadOptionsFunctions,
+				filter?: string,
+			): Promise<INodeListSearchResult> {
+				const product = this.getCurrentNodeParameter('product', { extractValue: true }) as
+					| string
+					| undefined;
+
+				// Nothing to list until a product is chosen from the list or by ID.
+				if (!product || product.startsWith('=')) {
+					return { results: [] };
+				}
+
+				const response = await retivaApiRequest.call(
+					this,
+					'GET',
+					`/products/${encodeURIComponent(product.trim())}`,
+				);
+				const options = ((response.data as IDataObject).price_options ?? []) as IDataObject[];
+				const needle = (filter ?? '').trim().toLowerCase();
+
+				return {
+					results: options
+						.map((option) => ({
+							name: priceOptionName(option),
+							value: option.uuid as string,
+						}))
+						.filter((option) => option.name.toLowerCase().includes(needle)),
+				};
+			},
+
 			async searchCouponOffers(
 				this: ILoadOptionsFunctions,
 				filter?: string,
@@ -252,8 +293,16 @@ export class Retiva implements INodeType {
 						quantity: this.getNodeParameter('quantity', i) as number,
 					};
 
+					// Workflows saved before 0.1.3 carry the option as an additional field.
+					const priceOption =
+						(this.getNodeParameter('priceOption', i, '', { extractValue: true }) as string) ||
+						(additionalFields.priceOptionId as string | undefined);
+
+					if (priceOption) {
+						body.price_option_uuid = priceOption;
+					}
+
 					for (const [field, name] of [
-						['priceOptionId', 'price_option_uuid'],
 						['holderName', 'holder_name'],
 						['holderEmail', 'holder_email'],
 						['reason', 'reason'],
