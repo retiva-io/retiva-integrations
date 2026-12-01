@@ -1,0 +1,21 @@
+{
+    "url": "/v1/hooks",
+    "method": "POST",
+    "body": {
+        "event": "entitlement.redemption_cancelled",
+        "target_url": "{{webhook.url}}"
+    },
+    "response": {
+        "data": {
+            "subscriptionId": "{{body.data.uuid}}",
+            "token": "{{body.data.token}}"
+        }
+    },
+    "log": {
+        "sanitize": [
+            "request.headers.authorization",
+            "response.body.data.secret",
+            "response.body.data.token"
+        ]
+    }
+}

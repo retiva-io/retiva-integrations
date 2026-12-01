@@ -144,6 +144,34 @@
                     "update": null,
                     "requiredScope": null
                 }
+            },
+            "cancelled-redemptions": {
+                "label": "Watch cancelled redemptions",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/cancelled-redemptions/cancelled-redemptions.communication.iml.json",
+                    "params": "webhooks/cancelled-redemptions/cancelled-redemptions.params.iml.json",
+                    "attach": "webhooks/cancelled-redemptions/cancelled-redemptions.attach.iml.json",
+                    "detach": "webhooks/cancelled-redemptions/cancelled-redemptions.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
+            },
+            "loyalty-rewards": {
+                "label": "Watch loyalty rewards",
+                "webhookType": "web",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "webhooks/loyalty-rewards/loyalty-rewards.communication.iml.json",
+                    "params": "webhooks/loyalty-rewards/loyalty-rewards.params.iml.json",
+                    "attach": "webhooks/loyalty-rewards/loyalty-rewards.attach.iml.json",
+                    "detach": "webhooks/loyalty-rewards/loyalty-rewards.detach.iml.json",
+                    "update": null,
+                    "requiredScope": null
+                }
             }
         },
         "module": {
@@ -215,6 +243,23 @@
                     "scope": null
                 }
             },
+            "watchCancelledRedemptions": {
+                "label": "Watch cancelled redemptions",
+                "description": "Triggers when a redemption is cancelled: value restored to a voucher, uses given back, or a ticket check-in undone.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "cancelled-redemptions",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-cancelled-redemptions/watch-cancelled-redemptions.communication.iml.json",
+                    "staticParams": "modules/watch-cancelled-redemptions/watch-cancelled-redemptions.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-cancelled-redemptions/watch-cancelled-redemptions.interface.iml.json",
+                    "samples": "modules/watch-cancelled-redemptions/watch-cancelled-redemptions.samples.iml.json",
+                    "scope": null
+                }
+            },
             "watchCheckedInTickets": {
                 "label": "Watch checked-in tickets",
                 "description": "Triggers when a ticket is checked in at the gate.",
@@ -280,6 +325,23 @@
                     "mappableParams": null,
                     "interface": "modules/watch-completed-loyalty-cards/watch-completed-loyalty-cards.interface.iml.json",
                     "samples": "modules/watch-completed-loyalty-cards/watch-completed-loyalty-cards.samples.iml.json",
+                    "scope": null
+                }
+            },
+            "watchLoyaltyRewards": {
+                "label": "Watch loyalty rewards",
+                "description": "Triggers when a completed loyalty card earns its reward voucher.",
+                "moduleType": "instant_trigger",
+                "actionCrud": null,
+                "webhook": "loyalty-rewards",
+                "connection": null,
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "modules/watch-loyalty-rewards/watch-loyalty-rewards.communication.iml.json",
+                    "staticParams": "modules/watch-loyalty-rewards/watch-loyalty-rewards.static-params.iml.json",
+                    "mappableParams": null,
+                    "interface": "modules/watch-loyalty-rewards/watch-loyalty-rewards.interface.iml.json",
+                    "samples": "modules/watch-loyalty-rewards/watch-loyalty-rewards.samples.iml.json",
                     "scope": null
                 }
             },
@@ -471,6 +533,15 @@
                 "codeFiles": {
                     "communication": "rpcs/list-coupon-offers/list-coupon-offers.communication.iml.json",
                     "params": "rpcs/list-coupon-offers/list-coupon-offers.params.iml.json"
+                }
+            },
+            "listPriceOptions": {
+                "label": "List price options",
+                "connection": "api-key",
+                "altConnection": null,
+                "codeFiles": {
+                    "communication": "rpcs/list-price-options/list-price-options.communication.iml.json",
+                    "params": "rpcs/list-price-options/list-price-options.params.iml.json"
                 }
             }
         },

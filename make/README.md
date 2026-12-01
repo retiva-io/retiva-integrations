@@ -22,14 +22,16 @@ limit, a group listing a module that is gone.
 - **Instant triggers** (one dedicated webhook each, attached on `POST
 /v1/hooks` and detached on `DELETE /v1/hooks/{uuid}`): Watch paid orders,
   vouchers issued by staff, redeemed vouchers, fully redeemed vouchers,
-  checked-in tickets, new loyalty members, loyalty stamps, completed loyalty
-  cards, claimed coupons.
+  cancelled redemptions, checked-in tickets, new loyalty members, loyalty
+  stamps, completed loyalty cards, loyalty rewards, claimed coupons.
 - **Actions:** Create a voucher or ticket, Redeem a voucher or check in a
   ticket, Cancel a redemption, Claim a coupon for a customer, Get a voucher or
   ticket (by code), Get an order.
 - **Searches:** Search orders, Search customers.
 - **Universal:** Make an API call.
-- **Remote procedures** for the product, store and coupon-offer dropdowns.
+- **Remote procedures** for the product, store and coupon-offer dropdowns,
+  and for the price options of the product chosen in Create a voucher or
+  ticket (a nested dropdown: it reloads when the product changes).
 
 ## How it differs from the Zapier and n8n connectors
 
@@ -43,6 +45,12 @@ limit, a group listing a module that is gone.
   `data.token`), so the condition lets a delivery through when it finds no
   stored token; the first deploy has to confirm the token is there.
 - **The idempotency key is a field the scenario owner maps**, as on Zapier.
+- **Amounts stay in minor units**, labelled as such (`Amount (minor units:
+10000 is 100.00)`). Zapier adds a `decimal` beside each amount and n8n has
+  Simplify; here that takes a custom IML function, which Make switches on per
+  app through its helpdesk. Ask for it once the app exists, then wrap the
+  outputs in one function that adds `decimal` to every `{ amount, currency }`.
+  Until then a scenario divides by 100 itself (`{{1.total.amount / 100}}`).
 - **Redeem and Cancel run two requests**: a lookup by code, then the write
   shaped by the voucher's type.
 
@@ -74,8 +82,11 @@ token with the `sdk-apps:read` and `sdk-apps:write` scopes in
 `.secrets/apikey` at the repository root, create an empty app in Make, replace `retiva` in
 `origins[0].appId` of `makecomapp.json` with the name Make gave the app (and
 set the zone in `baseUrl`), then right-click `makecomapp.json` and choose **Deploy to Make**.
-The extension is deprecated in favour of Make's `@makehq/sdk`; a scripted
-deploy on that SDK is the follow-up once the app exists.
+Make has since deprecated the extension. Its replacement is the Make CLI
+(`npx @makehq/cli sdk-apps …`, with `sdk-modules`, `sdk-rpcs`, `sdk-webhooks`
+and `sdk-connections` beside it, same token scopes); a scripted deploy on it
+is the follow-up once the app exists, and whether the extension still
+deploys has to be tried then.
 
 Publishing generates an invite link and cannot be undone. Make's review for
 the public catalogue additionally asks for test scenarios that exercise every

@@ -48,7 +48,7 @@
                     "spec": [
                         {
                             "name": "amount",
-                            "label": "Amount",
+                            "label": "Amount (minor units: 10000 is 100.00)",
                             "type": "text"
                         },
                         {

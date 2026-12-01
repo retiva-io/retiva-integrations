@@ -1,0 +1,11 @@
+{
+    "url": "/v1/products/{{parameters.product}}",
+    "method": "GET",
+    "response": {
+        "iterate": "{{body.data.price_options}}",
+        "output": {
+            "label": "{{ifempty(ifempty(item.label.en, item.label.pl), formatNumber(ifempty(item.value.amount, item.price.amount) / 100, 2, '.', '') + ' ' + item.price.currency)}}",
+            "value": "{{item.uuid}}"
+        }
+    }
+}

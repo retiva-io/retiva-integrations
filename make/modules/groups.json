@@ -9,6 +9,7 @@
             "watchIssuedVouchers",
             "watchRedeemedVouchers",
             "watchFullyRedeemedVouchers",
+            "watchCancelledRedemptions",
             "watchCheckedInTickets",
             "issueVoucher",
             "getVoucher",
@@ -25,7 +26,8 @@
         "modules": [
             "watchNewLoyaltyMembers",
             "watchLoyaltyStamps",
-            "watchCompletedLoyaltyCards"
+            "watchCompletedLoyaltyCards",
+            "watchLoyaltyRewards"
         ]
     },
     {
