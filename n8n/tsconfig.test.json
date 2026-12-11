@@ -1,9 +1,0 @@
-{
-	"extends": "./tsconfig.json",
-	"compilerOptions": {
-		"incremental": false,
-		"noUnusedLocals": false,
-		"types": ["jest", "node"]
-	},
-	"include": ["credentials/**/*", "nodes/**/*", "test/**/*"]
-}
