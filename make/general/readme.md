@@ -3,7 +3,7 @@
 Connects [Retiva](https://retiva.io) to your scenarios: vouchers, tickets,
 loyalty cards and coupons.
 
-- **Connection:** an API key created in Retiva under **Settings > API keys**.
+- **Connection:** an API key created in Retiva under **Account settings > API keys** (open the menu under your avatar).
   Give the key the permissions your scenarios use: "Webhooks" for the instant
   triggers together with the read permission of what they deliver (orders,
   vouchers and tickets, or loyalty), the read permission of what you read, and the redeem, issue or

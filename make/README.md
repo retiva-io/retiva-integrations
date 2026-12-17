@@ -50,30 +50,46 @@ limit, a group listing a module that is gone.
   function `withDecimals` (`functions/with-decimals/`) adds it to every module
   and webhook output. Make switches custom functions on per user through its
   support (ticket #2405859, December 2026).
-  Until then a scenario divides by 100 itself (`{{1.total.amount / 100}}`).
 - **Redeem and Cancel run two requests**: a lookup by code, then the write
   shaped by the voucher's type.
 
-## Not yet run against Make
+## Tested against Make
 
-Every code file validates against the JSON schemas of Make's editor
-(`integromat/vscode-apps-sdk` 2.9.0) and passes the check above, but the app
-has not been deployed. The first deploy should confirm, in this order:
+Run on 17 December 2026 in Make (eu1) against production, team MG Internal,
+with the app deployed as `retiva-rfhzp1`.
 
-1. the connection, and that a wrong key shows the 401 message;
-2. the dropdowns (remote procedures with cursor pagination);
-3. Create a voucher or ticket, with and without an idempotency key (that a
-   header whose value is `undefined` is left out);
-4. Redeem on a monetary voucher, an experience voucher and a ticket (the
-   request-level `temp` and the `if(..., undefined)` body fields);
-5. Get a voucher or ticket with an unknown code (the `valid` condition and
-   its error message);
-6. each instant trigger: attach registers the subscription, a delivery starts
-   the scenario, deleting the webhook removes the subscription in Retiva;
-7. that a delivery with a wrong `X-Retiva-Token` is dropped (send one by hand
-   to the webhook address). If it starts the scenario, the stored token is
-   not readable as `data.token` and the condition needs the variable Make
-   does expose.
+Confirmed:
+
+- the connection, and that a wrong key shows the 401 message;
+- the store, product and price option dropdowns (the price options reload
+  with the chosen product);
+- Search orders, with `decimal` next to every amount;
+- Create a voucher or ticket (no idempotency key), Redeem and Cancel a
+  redemption on a monetary voucher (100.00, then 70.00, then 100.00 again);
+- Get a voucher or ticket with an unknown code: "No voucher, ticket or coupon
+  has the code …";
+- Make an API call (`/v1/hooks/deliveries`, query string in the path);
+- Watch redeemed vouchers: creating the webhook registers the subscription,
+  a redemption starts the scenario, and deleting the webhook in Make removes
+  the subscription in Retiva (the delivery log then shows no
+  `subscription_uuid`);
+- deliveries sent by hand to the webhook address with a wrong
+  `X-Retiva-Token`, and with none, are dropped: the stored token is readable
+  as `data.token`.
+
+Not run yet:
+
+- the coupon offer dropdown, and cursor pagination of any dropdown (the test
+  team has too few records);
+- Create with an idempotency key (that a header whose value is `undefined` is
+  left out);
+- Redeem on an experience voucher and on a ticket;
+- Get an order, Search customers, Claim a coupon for a customer;
+- the other ten instant triggers, which share the shape of the tested one.
+
+The API has no endpoint that lists webhook subscriptions, so a `GET
+/v1/hooks` through Make an API call falls through to the storefront routes
+and answers with a 404 naming an internal model.
 
 ## Deploying
 

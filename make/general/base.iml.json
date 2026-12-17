@@ -12,7 +12,7 @@
                 "message": "[401] Retiva refused the API key. It may have been revoked, or the account is switched off."
             },
             "403": {
-                "message": "[403] The API key lacks a permission this module needs. Create a key with the permission in Retiva under Settings > API keys. {{body.error.message}}"
+                "message": "[403] The API key lacks a permission this module needs. Create a key with the permission in Retiva under Account settings > API keys. {{body.error.message}}"
             }
         }
     },

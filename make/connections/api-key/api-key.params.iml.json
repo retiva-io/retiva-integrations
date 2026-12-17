@@ -5,7 +5,7 @@
         "label": "API key",
         "required": true,
         "editable": true,
-        "help": "Create one in Retiva under **Settings > API keys**, with the permissions your scenarios need."
+        "help": "Create one in Retiva under **Account settings > API keys** (open the menu under your avatar), with the permissions your scenarios need."
     },
     {
         "name": "baseUrl",
