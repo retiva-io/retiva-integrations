@@ -2,6 +2,6 @@
     "url": "/v1/orders/{{encodeURL(trim(parameters.order))}}",
     "method": "GET",
     "response": {
-        "output": "{{body.data}}"
+        "output": "{{withDecimals(body.data)}}"
     }
 }

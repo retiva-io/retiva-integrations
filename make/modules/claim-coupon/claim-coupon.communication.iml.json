@@ -9,6 +9,6 @@
         "locale": "{{parameters.locale}}"
     },
     "response": {
-        "output": "{{body.data}}"
+        "output": "{{withDecimals(body.data)}}"
     }
 }

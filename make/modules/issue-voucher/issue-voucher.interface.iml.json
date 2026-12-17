@@ -47,8 +47,13 @@
                     "type": "collection",
                     "spec": [
                         {
+                            "name": "decimal",
+                            "label": "Amount",
+                            "type": "text"
+                        },
+                        {
                             "name": "amount",
-                            "label": "Amount (minor units: 10000 is 100.00)",
+                            "label": "Amount in minor units",
                             "type": "text"
                         },
                         {
@@ -63,6 +68,11 @@
                     "label": "Initial value",
                     "type": "collection",
                     "spec": [
+                        {
+                            "name": "decimal",
+                            "label": "Amount",
+                            "type": "text"
+                        },
                         {
                             "name": "amount",
                             "type": "text",
@@ -80,6 +90,11 @@
                     "label": "Remaining value",
                     "type": "collection",
                     "spec": [
+                        {
+                            "name": "decimal",
+                            "label": "Amount",
+                            "type": "text"
+                        },
                         {
                             "name": "amount",
                             "type": "text",

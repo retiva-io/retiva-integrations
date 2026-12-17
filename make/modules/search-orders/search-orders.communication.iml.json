@@ -9,7 +9,7 @@
     },
     "response": {
         "iterate": "{{body.data}}",
-        "output": "{{item}}",
+        "output": "{{withDecimals(item)}}",
         "limit": "{{parameters.limit}}"
     },
     "pagination": {

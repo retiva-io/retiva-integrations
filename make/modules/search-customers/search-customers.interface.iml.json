@@ -65,8 +65,13 @@
         "type": "collection",
         "spec": [
             {
+                "name": "decimal",
+                "label": "Amount",
+                "type": "text"
+            },
+            {
                 "name": "amount",
-                "label": "Amount (minor units: 10000 is 100.00)",
+                "label": "Amount in minor units",
                 "type": "text"
             },
             {

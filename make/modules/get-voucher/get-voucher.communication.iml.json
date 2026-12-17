@@ -15,6 +15,6 @@
             },
             "message": "[{{statusCode}}] {{body.error.message}}"
         },
-        "output": "{{first(body.data)}}"
+        "output": "{{withDecimals(first(body.data))}}"
     }
 }

@@ -10,7 +10,8 @@
             "status": "issued",
             "price": {
                 "amount": "0",
-                "currency": "PLN"
+                "currency": "PLN",
+                "decimal": "0.00"
             },
             "initial_value": null,
             "remaining_value": null,

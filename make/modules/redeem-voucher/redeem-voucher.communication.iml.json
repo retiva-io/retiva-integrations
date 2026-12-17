@@ -40,7 +40,7 @@
             "receipt_number": "{{parameters.receiptNumber}}"
         },
         "response": {
-            "output": "{{body.data}}"
+            "output": "{{withDecimals(body.data)}}"
         }
     }
 ]

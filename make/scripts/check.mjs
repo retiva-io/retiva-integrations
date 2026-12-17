@@ -79,6 +79,57 @@ for (const [type, components] of Object.entries({
     }
 }
 
+// Custom IML functions: the file must exist, define the function it is
+// registered as, and every `name(` the modules call must be registered.
+const functions = app.components.function ?? {};
+
+for (const [id, component] of Object.entries(functions)) {
+    loadCodeFiles(`function ${id}`, component.codeFiles);
+
+    const path = join(root, component.codeFiles.code);
+
+    if (
+        existsSync(path) &&
+        !readFileSync(path, 'utf8').includes(`function ${id}(`)
+    ) {
+        problem(
+            `function ${id}: ${component.codeFiles.code} does not define it`,
+        );
+    }
+}
+
+if (functions.withDecimals) {
+    const code = readFileSync(
+        join(root, functions.withDecimals.codeFiles.code),
+        'utf8',
+    );
+    const withDecimals = new Function(`${code}; return withDecimals;`)();
+    const cases = [
+        [{ amount: '10000', currency: 'PLN' }, '100.00'],
+        [{ amount: '5', currency: 'GBP' }, '0.05'],
+        [{ amount: '-250', currency: 'USD' }, '-2.50'],
+        [{ amount: '4000', currency: 'JPY' }, '4000'],
+        [{ amount: '1500', currency: 'KWD' }, '1.500'],
+    ];
+
+    for (const [money, expected] of cases) {
+        const actual = withDecimals({ list: [{ price: money }] }).list[0].price
+            .decimal;
+
+        if (actual !== expected) {
+            problem(
+                `function withDecimals: ${money.amount} ${money.currency} gave ${actual}, expected ${expected}`,
+            );
+        }
+    }
+
+    const untouched = withDecimals({ amount: 3, note: null, tags: ['a'] });
+
+    if (JSON.stringify(untouched) !== '{"amount":3,"note":null,"tags":["a"]}') {
+        problem('function withDecimals: changed a value that is not money');
+    }
+}
+
 for (const [id, component] of Object.entries(webhook)) {
     for (const file of ['attach', 'detach']) {
         if (!component.codeFiles[file]) {
@@ -140,6 +191,16 @@ for (const id of Object.keys(webhook)) {
     }
 }
 
+// A module that wraps its output in a custom function needs it registered.
+for (const [path, content] of parsed) {
+    if (
+        JSON.stringify(content ?? '').includes('withDecimals(') &&
+        !functions.withDecimals
+    ) {
+        problem(`${path}: calls withDecimals, which is not registered`);
+    }
+}
+
 // Every `rpc://name` in any parameter must be a remote procedure of the app.
 for (const [path, content] of parsed) {
     for (const [, name] of JSON.stringify(content ?? '').matchAll(
@@ -183,6 +244,7 @@ for (const directory of [
     'webhooks',
     'modules',
     'rpcs',
+    'functions',
 ]) {
     for (const path of walk(directory)) {
         if (!referenced.has(path)) {
