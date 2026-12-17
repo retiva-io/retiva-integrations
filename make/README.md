@@ -77,15 +77,32 @@ Confirmed:
   `X-Retiva-Token`, and with none, are dropped: the stored token is readable
   as `data.token`.
 
+Run the same day for Make's review, in the scenarios the review form names:
+
+- one scenario chains every action and search, mapping the created code and
+  the found order number from step to step: Search orders, Create (monetary
+  voucher and a ticket), Redeem (partial, check-in, full), Cancel a
+  redemption, Get a voucher or ticket, Get an order, Search customers, Claim
+  a coupon for a customer (with the coupon offer dropdown), Make an API call;
+- a second scenario fails on purpose with the unknown-code message;
+- ten instant triggers each started their own scenario: redeemed, fully
+  redeemed, cancelled redemptions, checked-in tickets, claimed coupons,
+  vouchers issued by staff, new loyalty members, loyalty stamps, completed
+  loyalty cards, loyalty rewards.
+
 Not run yet:
 
-- the coupon offer dropdown, and cursor pagination of any dropdown (the test
-  team has too few records);
+- Watch paid orders: it needs a real payment on the storefront. Issuing by
+  hand as "paid outside the system" fires neither `order.created` nor
+  `order.paid`;
+- cursor pagination of any dropdown (the test team has too few records);
 - Create with an idempotency key (that a header whose value is `undefined` is
   left out);
-- Redeem on an experience voucher and on a ticket;
-- Get an order, Search customers, Claim a coupon for a customer;
-- the other ten instant triggers, which share the shape of the tested one.
+- Redeem on an experience voucher.
+
+Watch vouchers issued by staff reacts only to a voucher or ticket issued by
+hand in the dashboard: `POST /v1/entitlements/issue`, and so the Create
+module, does not emit `entitlement.issued`.
 
 The API has no endpoint that lists webhook subscriptions, so a `GET
 /v1/hooks` through Make an API call falls through to the storefront routes
@@ -93,7 +110,7 @@ and answers with a 404 naming an internal model.
 
 ## Deploying
 
-The app lives in Make as `retiva-rfhzp1` (zone `eu1`, private). Deploy with
+The app lives in Make as `retiva-rfhzp1` (zone `eu1`, published by invite link, in review for the public catalogue since 17 December 2026). Deploy with
 
 ```bash
 node make/scripts/deploy.mjs
@@ -114,6 +131,11 @@ this layout is deprecated. Three things Make only says at deploy time:
 groups are accepted only after the modules they name exist, the module list
 endpoint leaves `webhook` out (read modules one by one), and a function's
 code file must start with `function name(`, with no comment above it.
+
+The icon is not part of the deploy: `assets/retiva-icon-512.png` (white on
+transparent, shown on the app's theme colour) goes up with a `PUT` of the
+PNG to `/v2/sdk/apps/retiva-rfhzp1/1/icon`. Make refuses a review request
+for an app without one.
 
 Publishing generates an invite link and cannot be undone. Make's review for
 the public catalogue additionally asks for test scenarios that exercise every
